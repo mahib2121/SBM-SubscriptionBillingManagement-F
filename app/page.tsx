@@ -38,7 +38,7 @@ export default function Home() {
             center.
           </p>
         </div>
-        mahib
+        fatin
       </main>
     </div>
   );

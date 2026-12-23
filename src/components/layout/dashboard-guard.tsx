@@ -69,13 +69,24 @@ function NoMerchantAccess({ workspaceInactive = false }: { workspaceInactive?: b
 
 export function DashboardGuard({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const { status, memberships } = useAuth();
+  const { status, memberships, logout } = useAuth();
   const { merchantId, isReady, merchants } = useMerchant();
   const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
 
   useEffect(() => {
-    if (status === "unauthenticated") router.replace("/login");
-  }, [router, status]);
+    if (status !== "unauthenticated") return;
+
+    // Clear any stale backend session cookies before redirecting. Otherwise the
+    // Next.js proxy could see the stale cookie and bounce /login back here.
+    let active = true;
+    void logout().finally(() => {
+      if (active) router.replace("/login");
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [logout, router, status]);
 
   if (status === "loading") return <FullPageLoader label="Restoring your session" />;
   if (status === "unauthenticated") return <FullPageLoader label="Redirecting to sign in" />;

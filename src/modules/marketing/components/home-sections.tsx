@@ -1,167 +1,21 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  ChartNoAxesCombined,
   Check,
   CheckCircle2,
   CircleDollarSign,
   Clock3,
-  CreditCard,
-  FileText,
-  Layers,
-  Package,
   Repeat2,
-  ShieldCheck,
   Sparkles,
   TrendingUp,
-  Users,
   WalletCards,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { benefits, features, pricingPlans, steps } from "@/modules/marketing/data";
 
 const chartBars = [34, 42, 38, 52, 47, 61, 56, 70, 66, 79, 74, 92];
-
-const features = [
-  {
-    icon: Package,
-    title: "Products & flexible plans",
-    description:
-      "Model recurring or one-time offerings with tiers, billing intervals, trial periods and add-ons your customers understand.",
-  },
-  {
-    icon: Repeat2,
-    title: "Recurring subscriptions",
-    description:
-      "Start, pause, resume or cancel subscriptions with clear billing timelines and predictable period-end behaviour.",
-  },
-  {
-    icon: FileText,
-    title: "Invoices that get paid",
-    description:
-      "Generate itemized invoices with due dates, payment links and clean records for every billing cycle.",
-  },
-  {
-    icon: CreditCard,
-    title: "Payments & gateways",
-    description:
-      "Record payments, connect your payment gateways and keep every transaction tied back to its invoice.",
-  },
-  {
-    icon: ChartNoAxesCombined,
-    title: "Revenue analytics",
-    description:
-      "Track MRR, active subscriptions, churn, overdue balances and upcoming renewals from one focused dashboard.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Team access & audit trail",
-    description:
-      "Invite teammates, assign role-based permissions and keep a complete activity log across your workspace.",
-  },
-] as const;
-
-const steps = [
-  {
-    number: "01",
-    icon: Sparkles,
-    title: "Create your workspace",
-    description:
-      "Sign up in minutes and open your merchant workspace. No setup calls or technical onboarding required.",
-  },
-  {
-    number: "02",
-    icon: Layers,
-    title: "Add products & plans",
-    description:
-      "Define your pricing, billing cadence and trial periods so every subscription starts on the right terms.",
-  },
-  {
-    number: "03",
-    icon: Users,
-    title: "Add customers & subscribe",
-    description:
-      "Create customer billing profiles and put them on a plan with a few clicks — recurring revenue starts here.",
-  },
-  {
-    number: "04",
-    icon: ChartNoAxesCombined,
-    title: "Invoice, collect & track",
-    description:
-      "Send invoices, record payments and watch MRR, renewals and overdue balances in real time.",
-  },
-] as const;
-
-const benefits = [
-  {
-    title: "Never miss a renewal",
-    description:
-      "Trials and billing periods stay in sync, with upcoming renewals visible before they arrive.",
-  },
-  {
-    title: "Collect payments faster",
-    description:
-      "Clear invoices and overdue tracking make it easy to follow up and get paid on time.",
-  },
-  {
-    title: "Know your numbers",
-    description:
-      "See MRR, active subscriptions and overdue balances without exporting a single spreadsheet.",
-  },
-  {
-    title: "Grow with confidence",
-    description:
-      "Multi-tenant workspaces and role-based permissions keep the right people in control.",
-  },
-] as const;
-
-const pricingPlans = [
-  {
-    name: "Starter",
-    price: "$0",
-    cadence: "forever",
-    description: "For founders validating their first subscription offer.",
-    features: [
-      "Up to 25 active subscriptions",
-      "Products & plans",
-      "Invoicing & payment tracking",
-      "Single merchant workspace",
-    ],
-    cta: "Get Started",
-    highlighted: false,
-  },
-  {
-    name: "Growth",
-    price: "$49",
-    cadence: "per month",
-    description: "For growing SaaS teams ready to automate recurring revenue.",
-    features: [
-      "Unlimited subscriptions",
-      "Team roles & permissions",
-      "Revenue analytics & reporting",
-      "Payment gateway connections",
-      "Priority email support",
-    ],
-    cta: "Get Started",
-    highlighted: true,
-  },
-  {
-    name: "Scale",
-    price: "$149",
-    cadence: "per month",
-    description: "For established businesses with complex billing operations.",
-    features: [
-      "Everything in Growth",
-      "Multiple merchant workspaces",
-      "Advanced activity audit log",
-      "Custom onboarding",
-      "Dedicated support",
-    ],
-    cta: "Get Started",
-    highlighted: false,
-  },
-] as const;
 
 function HeroDashboardPreview() {
   return (

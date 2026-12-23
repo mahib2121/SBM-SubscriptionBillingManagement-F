@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,14 +18,10 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import type { AuthUser } from "@/modules/auth/types/auth.types";
-
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Features", href: "/#features" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Benefits", href: "/#benefits" },
-  { label: "Pricing", href: "/#pricing" },
-] as const;
+import {
+  PUBLIC_NAV_LINKS,
+  isPublicNavLinkActive,
+} from "@/modules/marketing/navigation";
 
 type AvatarUser = Pick<AuthUser, "name" | "email"> & {
   avatarUrl?: string | null;
@@ -107,6 +103,7 @@ function BrandLogo({ onClick }: { onClick?: () => void }) {
 
 export function PublicNavbar() {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, status, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -136,15 +133,24 @@ export function PublicNavbar() {
           aria-label="Primary navigation"
           className="hidden items-center gap-0.5 lg:flex"
         >
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 outline-none transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-ring/40"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {PUBLIC_NAV_LINKS.map((link) => {
+            const isActive = isPublicNavLinkActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "rounded-lg px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40",
+                  isActive
+                    ? "bg-indigo-50 font-semibold text-indigo-700 ring-1 ring-indigo-100 ring-inset hover:bg-indigo-100 hover:text-indigo-800"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950",
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -247,16 +253,31 @@ export function PublicNavbar() {
               className="flex-1 overflow-y-auto px-3 py-5 scrollbar-thin"
             >
               <div className="space-y-1">
-                {NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-[15px] font-medium text-zinc-700 outline-none transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-ring/40"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {PUBLIC_NAV_LINKS.map((link) => {
+                  const isActive = isPublicNavLinkActive(pathname, link.href);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={cn(
+                        "flex items-center justify-between rounded-lg px-3 py-2.5 text-[15px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40",
+                        isActive
+                          ? "bg-indigo-50 font-semibold text-indigo-700 ring-1 ring-indigo-100 ring-inset"
+                          : "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950",
+                      )}
+                    >
+                      <span>{link.label}</span>
+                      {isActive ? (
+                        <span
+                          aria-hidden="true"
+                          className="size-1.5 rounded-full bg-indigo-600"
+                        />
+                      ) : null}
+                    </Link>
+                  );
+                })}
               </div>
             </nav>
 

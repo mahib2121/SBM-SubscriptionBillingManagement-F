@@ -1,12 +1,8 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { PUBLIC_NAV_LINKS } from "@/modules/marketing/navigation";
 
-const productLinks = [
-  { label: "Features", href: "/#features" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Benefits", href: "/#benefits" },
-  { label: "Pricing", href: "/#pricing" },
-] as const;
+const productLinks = PUBLIC_NAV_LINKS.filter((link) => link.href !== "/");
 
 const accountLinks = [
   { label: "Login", href: "/login" },

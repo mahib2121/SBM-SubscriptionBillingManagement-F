@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { CustomerDetail } from "@/modules/customers/components/customer-detail";
-import { RequirePermission } from "@/components/shared/permission-gate";
 
-export const metadata: Metadata = { title: "Customer details" };
+import { CustomerDetail } from "@/features/customers/components/customer-detail";
 
-export default function CustomerDetailPage() {
-  return (
-    <RequirePermission capability="customers.view">
-      <CustomerDetail />
-    </RequirePermission>
-  );
+export const metadata: Metadata = { title: "Customer" };
+
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return <CustomerDetail id={id} />;
 }

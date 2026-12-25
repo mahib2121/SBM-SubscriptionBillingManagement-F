@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { AuthShell } from "@/modules/auth/components/auth-shell";
-import { LoginForm } from "@/modules/auth/components/login-form";
+import { Suspense } from "react";
 
-export const metadata: Metadata = { title: "Sign in" };
+import { Skeleton } from "@/components/ui/skeleton";
+import { LoginForm } from "@/features/auth/components/login-form";
+
+import { AuthCard } from "../auth-card";
+
+export const metadata: Metadata = { title: "Log in" };
 
 export default function LoginPage() {
   return (
-    <AuthShell
-      title="Welcome back"
-      description="Sign in to manage plans, subscriptions, invoices and revenue."
-      footer={
-        <>
-          New to Ledgerly?{" "}
-          <Link href="/signup" className="font-medium text-primary hover:underline">
-            Create an account
-          </Link>
-        </>
-      }
-    >
-      <LoginForm />
-    </AuthShell>
+    <AuthCard title="Log in" description="Welcome back. Log in to manage your billing.">
+      <Suspense fallback={<Skeleton className="h-64 w-full" />}>
+        <LoginForm />
+      </Suspense>
+    </AuthCard>
   );
 }

@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { PlanDetail } from "@/modules/plans/components/plan-detail";
-import { RequirePermission } from "@/components/shared/permission-gate";
 
-export const metadata: Metadata = { title: "Plan details" };
+import { PlanDetailView } from "@/features/plans/components/plan-detail";
 
-export default function PlanDetailPage() {
-  return (
-    <RequirePermission capability="plans.view">
-      <PlanDetail />
-    </RequirePermission>
-  );
+export const metadata: Metadata = { title: "Plan" };
+
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return <PlanDetailView id={id} />;
 }

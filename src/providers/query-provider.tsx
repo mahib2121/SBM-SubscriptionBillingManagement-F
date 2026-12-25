@@ -1,55 +1,55 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import {
-  QueryClient,
-  QueryClientProvider,
-  isServer,
-} from "@tanstack/react-query";
+import { useState } from "react";
+import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { ApiError } from "@/lib/api/api-error";
+import { toast } from "sonner";
 
-function shouldRetry(failureCount: number, error: unknown): boolean {
-  if (error instanceof ApiError) {
-    if (error.status >= 400 && error.status < 500) return false;
-    if (error.status === 0) return failureCount < 1;
-  }
-  return failureCount < 1;
-}
+import { ERROR_MESSAGES, getApiError } from "@/lib/errors";
+import { authKeys } from "@/lib/query-keys";
 
-function makeQueryClient(): QueryClient {
-  return new QueryClient({
+function makeQueryClient() {
+  const client: QueryClient = new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error) => {
+        // Lost access to the selected merchant: tell the user and re-run the session bootstrap,
+        // which picks another membership (MerchantGate).
+        if (getApiError(error).code === "MERCHANT_ACCESS_DENIED") {
+          toast.error(ERROR_MESSAGES.MERCHANT_ACCESS_DENIED, { id: "merchant-access-denied" });
+          void client.invalidateQueries({ queryKey: authKeys.me });
+        }
+      },
+    }),
     defaultOptions: {
       queries: {
         staleTime: 30_000,
-        gcTime: 5 * 60_000,
-        retry: shouldRetry,
-        refetchOnWindowFocus: true,
-        refetchOnReconnect: true,
+        refetchOnWindowFocus: false,
+        retry: (failureCount, error) => {
+          const status = getApiError(error).status;
+          if (status !== null && status >= 400 && status < 500) return false;
+          return failureCount < 2;
+        },
       },
-      mutations: {
-        retry: false,
-      },
+      mutations: { retry: false },
     },
   });
+  return client;
 }
 
-let browserQueryClient: QueryClient | undefined;
+let browserClient: QueryClient | undefined;
 
-function getQueryClient(): QueryClient {
-  if (isServer) return makeQueryClient();
-  browserQueryClient ??= makeQueryClient();
-  return browserQueryClient;
+function getQueryClient() {
+  if (typeof window === "undefined") return makeQueryClient();
+  browserClient ??= makeQueryClient();
+  return browserClient;
 }
 
-export function QueryProvider({ children }: { children: ReactNode }) {
+export function QueryProvider({ children }: { children: React.ReactNode }) {
   const [client] = useState(getQueryClient);
   return (
     <QueryClientProvider client={client}>
       {children}
-      {process.env.NODE_ENV === "development" ? (
-        <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
-      ) : null}
+      {process.env.NODE_ENV === "development" && <ReactQueryDevtools buttonPosition="bottom-left" />}
     </QueryClientProvider>
   );
 }

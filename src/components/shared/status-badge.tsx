@@ -1,49 +1,66 @@
 import { Badge } from "@/components/ui/badge";
-import { STATUS_LABELS } from "@/lib/constants";
+import { humanizeEnum } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
-type BadgeVariant =
-  | "default"
-  | "secondary"
-  | "outline"
-  | "success"
-  | "warning"
-  | "danger"
-  | "info"
-  | "muted"
-  | "violet";
+type Tone = "success" | "danger" | "info" | "neutral" | "warning";
 
-const STATUS_VARIANTS: Record<string, BadgeVariant> = {
-  TRIALING: "info",
+/**
+ * One colour per status across subscriptions, invoices, payments, members and invitations.
+ * Unknown values render neutral.
+ */
+const STATUS_TONE: Record<string, Tone> = {
+  // green
   ACTIVE: "success",
-  PAST_DUE: "warning",
-  PAUSED: "muted",
-  CANCELED: "muted",
-  EXPIRED: "muted",
-  DRAFT: "muted",
-  OPEN: "info",
-  PARTIALLY_PAID: "violet",
   PAID: "success",
-  OVERDUE: "danger",
-  VOID: "muted",
-  PENDING: "warning",
   SUCCEEDED: "success",
+  ACCEPTED: "success",
+  // red
+  PAST_DUE: "danger",
+  OVERDUE: "danger",
   FAILED: "danger",
-  REFUNDED: "violet",
-  OWNER: "violet",
-  ADMIN: "info",
-  FINANCE: "success",
-  VIEWER: "muted",
+  // blue
+  TRIALING: "info",
+  // grey
+  PAUSED: "neutral",
+  DRAFT: "neutral",
+  VOID: "neutral",
+  CANCELED: "neutral",
+  EXPIRED: "neutral",
+  REVOKED: "neutral",
+  REFUNDED: "neutral",
+  ARCHIVED: "neutral",
+  INACTIVE: "neutral",
+  // amber
+  OPEN: "warning",
+  PENDING: "warning",
+  PARTIALLY_PAID: "warning",
 };
 
-export function StatusBadge({ status }: { status: string }) {
-  const variant = STATUS_VARIANTS[status] ?? "outline";
+const DOT: Record<Tone, string> = {
+  success: "bg-success",
+  danger: "bg-danger",
+  info: "bg-info",
+  neutral: "bg-muted-foreground/60",
+  warning: "bg-warning",
+};
+
+export function statusTone(status: string): Tone {
+  return STATUS_TONE[status?.toUpperCase()] ?? "neutral";
+}
+
+export interface StatusBadgeProps {
+  status: string;
+  /** Overrides the default humanized label ("PAST_DUE" → "Past due"). */
+  label?: string;
+  className?: string;
+}
+
+export function StatusBadge({ status, label, className }: StatusBadgeProps) {
+  const tone = statusTone(status);
   return (
-    <Badge variant={variant}>
-      <span
-        className="size-1.5 rounded-full bg-current opacity-70"
-        aria-hidden="true"
-      />
-      {STATUS_LABELS[status] ?? status}
+    <Badge variant={tone} className={cn("gap-1.5", className)} data-status={status}>
+      <span className={cn("size-1.5 rounded-full", DOT[tone])} aria-hidden />
+      {label ?? humanizeEnum(status)}
     </Badge>
   );
 }

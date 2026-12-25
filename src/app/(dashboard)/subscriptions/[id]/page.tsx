@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { SubscriptionDetail } from "@/modules/subscriptions/components/subscription-detail";
-import { RequirePermission } from "@/components/shared/permission-gate";
 
-export const metadata: Metadata = { title: "Subscription details" };
+import { SubscriptionDetail } from "@/features/subscriptions/components/subscription-detail";
 
-export default function SubscriptionDetailPage() {
-  return (
-    <RequirePermission capability="subscriptions.view">
-      <SubscriptionDetail />
-    </RequirePermission>
-  );
+export const metadata: Metadata = { title: "Subscription" };
+
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return <SubscriptionDetail id={id} />;
 }

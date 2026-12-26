@@ -3,17 +3,19 @@ import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 
 import { AccountActions, GuestActions } from "./account-actions";
-import { InvoicePaper, MrrCard } from "./product-pictures";
+import { HeroMotion } from "./hero-motion";
+import { InvoicePaper, MrrStrip } from "./product-pictures";
 
 export function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-20 sm:px-6 sm:pt-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16 lg:pt-24 lg:pb-28">
+    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-20 sm:px-6 sm:pt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:min-h-[calc(100svh-4rem)] lg:gap-14 lg:py-16">
       <div>
-        <h1 className="max-w-[18ch] text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+        <h1 className="max-w-[22ch] text-4xl font-medium tracking-tight text-balance sm:text-5xl sm:leading-[1.08] lg:max-w-none">
           Know who renews, who paid and who owes you.
         </h1>
         <p className="mt-6 max-w-[52ch] text-lg text-muted-foreground">
-          Ledgerly runs your subscription billing: plans, invoices, card payments and the revenue behind them.
+          Ledgerly runs your subscription billing: plans, invoices, card
+          payments and the revenue behind them.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Suspense fallback={<GuestActions variant="primary" />}>
@@ -24,14 +26,9 @@ export function Hero() {
           </Button>
         </div>
       </div>
-      <div data-hero-visual className="relative grid gap-4 sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-end lg:grid-cols-1 xl:grid-cols-[minmax(0,1fr)_13rem]">
-        <div data-hero-invoice>
-          <InvoicePaper status="PAID" />
-        </div>
-        <div data-hero-mrr>
-          <MrrCard />
-        </div>
-      </div>
+      <HeroMotion className="mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none">
+        <InvoicePaper status="PAID" footer={<MrrStrip />} />
+      </HeroMotion>
     </section>
   );
 }

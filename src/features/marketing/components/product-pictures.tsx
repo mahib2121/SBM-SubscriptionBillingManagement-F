@@ -7,23 +7,53 @@ import { linePath, MRR_SERIES, SAMPLE } from "../sample-data";
 const bdt = (amount: string) => formatMoney(amount, SAMPLE.currency);
 
 /** One label/value row with the value right-aligned in tabular figures. */
-function Row({ label, value, strong, className }: { label: React.ReactNode; value: string; strong?: boolean; className?: string }) {
+function Row({
+  label,
+  value,
+  strong,
+  className,
+}: {
+  label: React.ReactNode;
+  value: string;
+  strong?: boolean;
+  className?: string;
+}) {
   return (
-    <div className={cn("flex items-baseline justify-between gap-4 text-sm", className)}>
-      <span className={strong ? "font-medium" : "text-muted-foreground"}>{label}</span>
+    <div
+      className={cn(
+        "flex items-baseline justify-between gap-4 text-sm",
+        className,
+      )}
+    >
+      <span className={strong ? "font-medium" : "text-muted-foreground"}>
+        {label}
+      </span>
       <span className={cn("tabular", strong && "font-semibold")}>{value}</span>
     </div>
   );
 }
 
 /** The invoice as the app shows it: number, customer, line, VAT and total. */
-export function InvoicePaper({ status = "PAID", className }: { status?: string; className?: string }) {
+export function InvoicePaper({
+  status = "PAID",
+  className,
+  footer,
+}: {
+  status?: string;
+  className?: string;
+  footer?: React.ReactNode;
+}) {
   return (
-    <div className={cn("rounded-lg border bg-card p-5 text-card-foreground shadow-xs sm:p-6", className)}>
+    <div
+      className={cn(
+        "rounded-lg border bg-card p-5 text-card-foreground shadow-xs sm:p-6",
+        className,
+      )}
+    >
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm text-muted-foreground">Invoice</p>
-          <p className="tabular mt-1 font-semibold tracking-tight">{SAMPLE.invoiceNumber}</p>
+          <p className="mt-1 font-mono text-base">{SAMPLE.invoiceNumber}</p>
         </div>
         <StatusBadge status={status} />
       </div>
@@ -46,28 +76,52 @@ export function InvoicePaper({ status = "PAID", className }: { status?: string; 
           label={
             <span>
               <span className="font-medium text-foreground">{SAMPLE.plan}</span>
-              <span className="tabular block text-xs sm:inline sm:pl-2">{SAMPLE.period}</span>
+              <span className="tabular block text-xs sm:inline sm:pl-2">
+                {SAMPLE.period}
+              </span>
             </span>
           }
           value={bdt(SAMPLE.price)}
         />
         <Row label={`VAT ${SAMPLE.vatRate}`} value={bdt(SAMPLE.vat)} />
       </div>
-      <Row label="Total" value={bdt(SAMPLE.total)} strong className="mt-4 border-t pt-4 text-base" />
+      <Row
+        label="Total"
+        value={bdt(SAMPLE.total)}
+        strong
+        className="mt-4 border-t pt-4 text-base"
+      />
+      {footer}
     </div>
   );
 }
 
-/** Small MRR line. `data-mrr-line` is the hook for the draw-on animation. */
-export function MrrLine({ className, series = MRR_SERIES }: { className?: string; series?: readonly number[] }) {
+/** Small MRR line. `data-mrr-line` (on the svg) is the hook for the draw-on animation, a left-to-right clip-path wipe. */
+export function MrrLine({
+  className,
+  series = MRR_SERIES,
+}: {
+  className?: string;
+  series?: readonly number[];
+}) {
   const d = linePath(series, 240, 64);
   return (
-    <svg viewBox="0 0 240 64" preserveAspectRatio="none" className={cn("h-16 w-full overflow-visible", className)} aria-hidden>
-      <path d="M0 63.5 H240" className="stroke-border" strokeWidth="1" fill="none" vectorEffect="non-scaling-stroke" />
+    <svg
+      data-mrr-line
+      viewBox="0 0 240 64"
+      preserveAspectRatio="none"
+      className={cn("h-16 w-full overflow-visible", className)}
+      aria-hidden
+    >
       <path
-        data-mrr-line
+        d="M0 63.5 H240"
+        className="stroke-border"
+        strokeWidth="1"
+        fill="none"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
         d={d}
-        pathLength={1}
         className="stroke-primary"
         strokeWidth="2"
         fill="none"
@@ -79,15 +133,18 @@ export function MrrLine({ className, series = MRR_SERIES }: { className?: string
   );
 }
 
-export function MrrCard({ className }: { className?: string }) {
+/** The MRR strip that closes the hero invoice: the paid invoice, and the revenue it adds to. */
+export function MrrStrip() {
   return (
-    <div className={cn("rounded-lg border bg-card p-5 text-card-foreground shadow-xs", className)}>
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="text-sm text-muted-foreground">MRR</p>
-        <p className="text-xs text-muted-foreground">Last 12 months</p>
+    <div
+      data-hero-mrr
+      className="-mx-5 mt-5 -mb-5 border-t bg-muted/50 px-5 pt-4 pb-5 sm:-mx-6 sm:-mb-6 sm:px-6"
+    >
+      <div className="flex items-baseline justify-between gap-4 text-sm">
+        <span className="text-muted-foreground">MRR, last 12 months</span>
+        <span className="tabular font-medium">{bdt(SAMPLE.mrrAfter)}</span>
       </div>
-      <p className="tabular mt-1 text-xl font-semibold tracking-tight">{bdt(SAMPLE.mrrAfter)}</p>
-      <MrrLine className="mt-4" />
+      <MrrLine className="mt-3 h-14" />
     </div>
   );
 }

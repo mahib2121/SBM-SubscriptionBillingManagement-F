@@ -14,7 +14,7 @@ export function Reveal({ children, className }: { children: React.ReactNode; cla
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from("[data-reveal]", {
           y: 24,
-          autoAlpha: 0,
+          opacity: 0, // not autoAlpha: visibility:hidden would take links and buttons out of the Tab order
           duration: 0.6,
           ease: "power2.out",
           stagger: 0.08,

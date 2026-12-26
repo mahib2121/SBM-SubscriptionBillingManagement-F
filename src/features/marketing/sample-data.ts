@@ -20,10 +20,17 @@ export const SAMPLE = {
 } as const;
 
 /** Twelve months of sample MRR, in thousands, for the small line charts. */
-export const MRR_SERIES = [18.2, 19.1, 20.4, 21.0, 22.6, 24.1, 27.5, 30.2, 32.8, 34.1, 36.4, 38.9];
+export const MRR_SERIES = [
+  18.2, 19.1, 20.4, 21.0, 22.6, 24.1, 27.5, 30.2, 32.8, 34.1, 36.4, 38.9,
+];
 
 /** SVG path for a series inside a width × height box, with a little vertical padding. */
-export function linePath(series: readonly number[], width: number, height: number, pad = 4) {
+export function linePath(
+  series: readonly number[],
+  width: number,
+  height: number,
+  pad = 4,
+) {
   const min = Math.min(...series);
   const max = Math.max(...series);
   const step = width / (series.length - 1);

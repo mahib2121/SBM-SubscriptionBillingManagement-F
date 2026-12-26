@@ -12,7 +12,13 @@ async function hasSession() {
 }
 
 /** What a logged-out visitor sees. Also the Suspense fallback, so the first paint never shifts for them. */
-export function GuestActions({ variant, className }: { variant: Variant; className?: string }) {
+export function GuestActions({
+  variant,
+  className,
+}: {
+  variant: Variant;
+  className?: string;
+}) {
   if (variant === "nav") {
     return (
       <div className={cn("flex items-center gap-2", className)}>
@@ -36,10 +42,21 @@ export function GuestActions({ variant, className }: { variant: Variant; classNa
  * Reads the session cookie (httpOnly, so only the server can see it) and swaps the account
  * buttons for "Open dashboard". Render it inside <Suspense fallback={<GuestActions …/>}>.
  */
-export async function AccountActions({ variant, className }: { variant: Variant; className?: string }) {
-  if (!(await hasSession())) return <GuestActions variant={variant} className={className} />;
+export async function AccountActions({
+  variant,
+  className,
+}: {
+  variant: Variant;
+  className?: string;
+}) {
+  if (!(await hasSession()))
+    return <GuestActions variant={variant} className={className} />;
   return (
-    <Button asChild size={variant === "nav" ? "default" : "lg"} className={className}>
+    <Button
+      asChild
+      size={variant === "nav" ? "default" : "lg"}
+      className={className}
+    >
       <Link href="/dashboard">Open dashboard</Link>
     </Button>
   );

@@ -6,13 +6,26 @@ import { useEffect, useState } from "react";
 import { Brand } from "@/components/layout/brand";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 import { NAV_LINKS } from "../sample-data";
 
 /** Sticky 64px nav. The bottom border appears once the page has scrolled. */
-export function SiteNav({ actions, mobileActions }: { actions: React.ReactNode; mobileActions: React.ReactNode }) {
+export function SiteNav({
+  actions,
+  mobileActions,
+}: {
+  actions: React.ReactNode;
+  mobileActions: React.ReactNode;
+}) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -31,7 +44,10 @@ export function SiteNav({ actions, mobileActions }: { actions: React.ReactNode; 
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
         <Brand href="/" />
-        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
+        <nav
+          aria-label="Sections"
+          className="hidden items-center gap-1 md:flex"
+        >
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
@@ -47,7 +63,12 @@ export function SiteNav({ actions, mobileActions }: { actions: React.ReactNode; 
           <div className="hidden md:block">{actions}</div>
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="md:hidden"
+                aria-label="Open menu"
+              >
                 <Menu />
               </Button>
             </SheetTrigger>
@@ -58,7 +79,10 @@ export function SiteNav({ actions, mobileActions }: { actions: React.ReactNode; 
               <nav aria-label="Sections" className="flex flex-col px-4">
                 {NAV_LINKS.map((l) => (
                   <SheetClose asChild key={l.href}>
-                    <a href={l.href} className="rounded-md py-3 text-base transition-colors duration-150 hover:text-primary">
+                    <a
+                      href={l.href}
+                      className="rounded-md py-3 text-base transition-colors duration-150 hover:text-primary"
+                    >
                       {l.label}
                     </a>
                   </SheetClose>

@@ -43,7 +43,7 @@ export function MerchantSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="h-9 max-w-[14rem] justify-between gap-2 px-2 sm:max-w-xs">
+        <Button variant="ghost" className="h-9 max-w-[14rem] min-w-0 shrink justify-between gap-2 px-2 sm:max-w-xs">
           <span className="flex min-w-0 items-center gap-2">
             <span className="flex size-6 shrink-0 items-center justify-center rounded bg-accent text-accent-foreground">
               <Building2 className="size-3.5" />

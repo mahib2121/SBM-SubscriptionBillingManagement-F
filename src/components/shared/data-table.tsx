@@ -32,6 +32,8 @@ declare module "@tanstack/table-core" {
     className?: string;
     /** Applied to the <th> only. */
     headerClassName?: string;
+    /** Lines the cell shows (e.g. name + email). The loading skeleton copies it so rows do not jump. Default 1. */
+    skeletonLines?: 1 | 2;
   }
 }
 
@@ -84,6 +86,9 @@ export interface DataTableProps<TData extends RowData> {
   itemLabel?: string;
   className?: string;
 }
+
+/** Varied bar widths so the skeleton reads like real text, not a grid of equal blocks. */
+const SKELETON_WIDTHS = ["w-28", "w-36", "w-20", "w-24", "w-16", "w-24", "w-20"];
 
 const INTERACTIVE = "a,button,input,select,textarea,label,[role=checkbox],[role=menuitem],[data-row-click-ignore]";
 
@@ -145,12 +150,20 @@ export function DataTable<TData extends RowData>({
           <TableBody className={cn(isFetching && !isLoading && "opacity-60 transition-opacity")}>
             {isLoading &&
               Array.from({ length: skeletonRows }).map((_, i) => (
-                <TableRow key={`sk-${i}`} className="hover:bg-transparent">
-                  {Array.from({ length: colCount }).map((__, j) => (
-                    <TableCell key={j}>
-                      <Skeleton className={cn("h-4", j === 0 ? "w-32" : "w-20")} />
-                    </TableCell>
-                  ))}
+                <TableRow key={`sk-${i}`} className="hover:bg-transparent" aria-hidden>
+                  {headerGroups[headerGroups.length - 1]?.headers.map((header, j) => {
+                    const m = header.column.columnDef.meta;
+                    // Same alignment and line count as the real cell, so loading and loaded rows match.
+                    const right = m?.className?.includes("text-right");
+                    return (
+                      <TableCell key={header.id} className={m?.className}>
+                        <div className={cn("grid gap-1.5", right && "justify-items-end")}>
+                          <Skeleton className={cn("h-4", SKELETON_WIDTHS[j % SKELETON_WIDTHS.length])} />
+                          {m?.skeletonLines === 2 && <Skeleton className="h-3 w-32" />}
+                        </div>
+                      </TableCell>
+                    );
+                  })}
                 </TableRow>
               ))}
 
@@ -175,7 +188,10 @@ export function DataTable<TData extends RowData>({
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  className={cn(clickable && "cursor-pointer")}
+                  className={cn(
+                    clickable &&
+                      "cursor-pointer hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                  )}
                   tabIndex={clickable ? 0 : undefined}
                   onClick={
                     clickable

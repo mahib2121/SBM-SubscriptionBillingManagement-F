@@ -5,6 +5,7 @@ import { useSimulationClock } from "@/features/simulation/hooks";
 import { MerchantSwitcher } from "./merchant-switcher";
 import { MobileNav } from "./mobile-nav";
 import { SandboxBadge } from "./sandbox-badge";
+import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
 
 export function TopBar() {
@@ -16,6 +17,7 @@ export function TopBar() {
       <MerchantSwitcher />
       <div className="ml-auto flex items-center gap-2">
         <SandboxBadge asOf={clock.data?.isSimulated ? clock.data.simulatedNow : null} />
+        <ThemeToggle />
         <UserMenu />
       </div>
     </header>

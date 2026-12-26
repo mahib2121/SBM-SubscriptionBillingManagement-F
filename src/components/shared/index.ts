@@ -1,3 +1,4 @@
+export * from "./clear-filters";
 export * from "./confirm-dialog";
 export * from "./copy-button";
 export * from "./data-table";

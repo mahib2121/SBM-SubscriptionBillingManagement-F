@@ -36,6 +36,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // Everything except API calls, Next internals, static files and public routes.
-    "/((?!api|_next/static|_next/image|favicon.ico|pay(?:/|$)|payment(?:/|$)|invitations(?:/|$)|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|opengraph-image|robots\\.txt|sitemap\\.xml|pay(?:/|$)|payment(?:/|$)|invitations(?:/|$)|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)",
   ],
 };

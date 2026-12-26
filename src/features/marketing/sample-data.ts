@@ -1,0 +1,43 @@
+/**
+ * Fixed sample data for the home page pictures. Amounts are display strings, never calculated
+ * (UI_REDESIGN.md 3.3), and they go through formatMoney so they look exactly like the app.
+ */
+export const SAMPLE = {
+  customer: "Karim Traders",
+  plan: "Pro Monthly",
+  currency: "BDT",
+  price: "2500.00",
+  vatRate: "15%",
+  vat: "375.00",
+  total: "2875.00",
+  trialDays: 14,
+  invoiceNumber: "LDG-2026-0042",
+  issued: "1 Dec 2026",
+  due: "8 Dec 2026",
+  period: "1 Dec – 31 Dec 2026",
+  mrrBefore: "36400.00",
+  mrrAfter: "38900.00",
+} as const;
+
+/** Twelve months of sample MRR, in thousands, for the small line charts. */
+export const MRR_SERIES = [18.2, 19.1, 20.4, 21.0, 22.6, 24.1, 27.5, 30.2, 32.8, 34.1, 36.4, 38.9];
+
+/** SVG path for a series inside a width × height box, with a little vertical padding. */
+export function linePath(series: readonly number[], width: number, height: number, pad = 4) {
+  const min = Math.min(...series);
+  const max = Math.max(...series);
+  const step = width / (series.length - 1);
+  return series
+    .map((v, i) => {
+      const x = i * step;
+      const y = pad + (1 - (v - min) / (max - min)) * (height - pad * 2);
+      return `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join(" ");
+}
+
+export const NAV_LINKS = [
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#features", label: "Features" },
+  { href: "#questions", label: "Questions" },
+] as const;

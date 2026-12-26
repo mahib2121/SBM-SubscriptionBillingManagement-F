@@ -1,25 +1,29 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 
-import { Button } from "@/components/ui/button";
+import { BillingCycle } from "@/features/marketing/components/billing-cycle";
+import { Closing } from "@/features/marketing/components/closing";
+import { Features } from "@/features/marketing/components/features";
+import { Hero } from "@/features/marketing/components/hero";
+import { Questions } from "@/features/marketing/components/questions";
+import { Teams } from "@/features/marketing/components/teams";
 
-/** Placeholder until the full home page (UI_REDESIGN.md, Phase 2). */
+const description = "Ledgerly runs your subscription billing: plans, invoices, card payments and the revenue behind them.";
+
+export const metadata: Metadata = {
+  title: { absolute: "Ledgerly · Subscription billing for small businesses" },
+  description,
+  openGraph: { title: "Ledgerly", description, type: "website" },
+};
+
 export default function HomePage() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-      <h1 className="max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
-        Know who renews, who paid and who owes you.
-      </h1>
-      <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-        Ledgerly runs your subscription billing: plans, invoices, card payments and the revenue behind them.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Button asChild size="lg">
-          <Link href="/register">Create account</Link>
-        </Button>
-        <Button asChild size="lg" variant="outline">
-          <Link href="/login">Log in</Link>
-        </Button>
-      </div>
-    </section>
+    <>
+      <Hero />
+      <BillingCycle />
+      <Features />
+      <Teams />
+      <Questions />
+      <Closing />
+    </>
   );
 }

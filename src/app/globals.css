@@ -150,3 +150,24 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Home page footer wordmark: the wavy band sweeps left to right (wave-wordmark.tsx). */
+@keyframes wordmark-wave {
+  from {
+    transform: translateX(-320px);
+  }
+  to {
+    transform: translateX(1220px);
+  }
+}
+
+.wordmark-wave {
+  animation: wordmark-wave 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-wave {
+    animation: none;
+    transform: translateX(450px);
+  }
+}

@@ -19,6 +19,23 @@ export const SAMPLE = {
   mrrAfter: "38900.00",
 } as const;
 
+/** The hero's customer register: one status per month, null before the customer joined. */
+export const REGISTER_MONTHS = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+
+export const REGISTER: ReadonlyArray<{
+  customer: string;
+  plan: string;
+  months: ReadonlyArray<string | null>;
+  owes: string;
+}> = [
+  { customer: "Karim Traders", plan: "Pro Monthly", months: ["PAID", "PAID", "PAID", "PAID", "PAID", "PAID"], owes: "0.00" },
+  { customer: "Meghna Clinic", plan: "POS Monthly", months: ["PAID", "PAID", "PAID", "PAID", "PAID", "OVERDUE"], owes: "4025.00" },
+  { customer: "Sundarban Foods", plan: "Basic Monthly", months: [null, null, "PAID", "PAID", "PAID", "OPEN"], owes: "1380.00" },
+  { customer: "Padma Coaching", plan: "Pro Monthly", months: ["PAID", "PAID", "PAID", "PAID", "PAUSED", "PAID"], owes: "0.00" },
+];
+
+export const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+
 /** Twelve months of sample MRR, in thousands, for the small line charts. */
 export const MRR_SERIES = [
   18.2, 19.1, 20.4, 21.0, 22.6, 24.1, 27.5, 30.2, 32.8, 34.1, 36.4, 38.9,
@@ -46,5 +63,6 @@ export function linePath(
 export const NAV_LINKS = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#features", label: "Features" },
+  { href: "#pricing", label: "Pricing" },
   { href: "#questions", label: "Questions" },
 ] as const;

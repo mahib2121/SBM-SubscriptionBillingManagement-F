@@ -1,12 +1,3 @@
-"use client";
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-
 import { Reveal } from "./reveal";
 
 const QUESTIONS = [
@@ -20,7 +11,7 @@ const QUESTIONS = [
   },
   {
     q: "Is VAT included?",
-    a: "Set your VAT rate once and it is added to each invoice.",
+    a: "Set your VAT rate once and it is added to every invoice.",
   },
   {
     q: "Do customers need an account?",
@@ -30,26 +21,19 @@ const QUESTIONS = [
 
 export function Questions() {
   return (
-    <section id="questions" className="scroll-mt-16">
-      <Reveal className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16 lg:py-28">
-        <h2
-          data-reveal
-          className="text-3xl font-medium tracking-tight sm:text-4xl"
-        >
+    <section id="questions" className="scroll-mt-16 bg-muted/40">
+      <Reveal className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:py-24">
+        <h2 data-reveal className="text-3xl font-semibold tracking-tight sm:text-4xl lg:col-span-4">
           Questions
         </h2>
-        <Accordion data-reveal type="single" collapsible className="border-t">
+        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
           {QUESTIONS.map((item) => (
-            <AccordionItem key={item.q} value={item.q}>
-              <AccordionTrigger className="py-5 text-base hover:no-underline">
-                {item.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-base text-muted-foreground">
-                {item.a}
-              </AccordionContent>
-            </AccordionItem>
+            <div data-reveal key={item.q}>
+              <dt className="text-base font-semibold">{item.q}</dt>
+              <dd className="mt-2 text-base text-pretty text-muted-foreground">{item.a}</dd>
+            </div>
           ))}
-        </Accordion>
+        </dl>
       </Reveal>
     </section>
   );

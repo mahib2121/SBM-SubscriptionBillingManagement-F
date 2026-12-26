@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Plus, Repeat } from "lucide-react";
 
+import { ClearFiltersButton } from "@/components/shared/clear-filters";
 import { columnHelper, DataTable, TableLink } from "@/components/shared/data-table";
 import { DateText } from "@/components/shared/date-text";
 import { FilterBar } from "@/components/shared/filter-bar";
@@ -24,6 +25,7 @@ const columns = col.columns([
   col.display({
     id: "customer",
     header: "Customer",
+    meta: { skeletonLines: 2 },
     cell: ({ row }) => (
       <div className="grid min-w-36 gap-0.5">
         <TableLink href={`/subscriptions/${row.original.id}`}>{row.original.customer.name}</TableLink>
@@ -113,7 +115,7 @@ export function SubscriptionList() {
         itemLabel="subscriptions"
         empty={
           filtered
-            ? { title: "No matching subscriptions", description: "Try another status or customer." }
+            ? { title: "No matching subscriptions", description: "Try another status or customer.", action: <ClearFiltersButton /> }
             : {
                 icon: Repeat,
                 title: "No subscriptions yet",

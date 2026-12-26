@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Receipt, X } from "lucide-react";
 
 import {
+  ClearFiltersButton,
   columnHelper,
   DataTable,
   DateText,
@@ -198,11 +199,21 @@ export function PaymentList() {
         itemLabel="payments"
         empty={
           filtered
-            ? { icon: Receipt, title: "No matching payments", description: "Try different filters or a wider date range." }
+            ? {
+                icon: Receipt,
+                title: "No matching payments",
+                description: "Try different filters or a wider date range.",
+                action: <ClearFiltersButton />,
+              }
             : {
                 icon: Receipt,
                 title: "No payments yet",
                 description: "Payments appear here when customers pay an invoice or you record one.",
+                action: (
+                  <Button asChild size="sm" variant="outline">
+                    <Link href="/invoices">Go to invoices</Link>
+                  </Button>
+                ),
               }
         }
       />

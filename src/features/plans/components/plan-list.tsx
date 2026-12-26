@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 
+import { ClearFiltersButton } from "@/components/shared/clear-filters";
 import { columnHelper, DataTable, TableLink } from "@/components/shared/data-table";
 import { DateText } from "@/components/shared/date-text";
 import { FilterBar } from "@/components/shared/filter-bar";
@@ -69,24 +70,22 @@ export function PlanList() {
   const q = usePlans(params);
   const filtered = !!(params.search || params.status || params.productId || params.interval);
 
-  return (
-    <div className="grid gap-4">
-      <PageHeader
-        title="Plans"
-        description="Prices and billing intervals for your products."
-        actions={
-          <RoleGate allow={MERCHANT_ROLES}>
-            <CreatePlanDialog
-              trigger={
-                <Button>
-                  <Plus />
-                  New plan
-                </Button>
-              }
-            />
-          </RoleGate>
+  const newButton = (
+    <RoleGate allow={MERCHANT_ROLES}>
+      <CreatePlanDialog
+        trigger={
+          <Button>
+            <Plus />
+            New plan
+          </Button>
         }
       />
+    </RoleGate>
+  );
+
+  return (
+    <div className="grid gap-4">
+      <PageHeader title="Plans" description="Prices and billing intervals for your products." actions={newButton} />
       <FilterBar searchPlaceholder="Search plans" statusOptions={STATUS_OPTIONS} extraKeys={EXTRA_KEYS}>
         <ProductFilter value={params.productId} />
         <IntervalFilter value={params.interval} />
@@ -103,10 +102,15 @@ export function PlanList() {
         itemLabel="plans"
         empty={
           filtered
-            ? { title: "No plans match these filters", description: "Try a different search or clear the filters." }
+            ? {
+                title: "No plans match these filters",
+                description: "Try a different search or clear the filters.",
+                action: <ClearFiltersButton />,
+              }
             : {
                 title: "No plans yet",
                 description: "Create a plan to set a price and billing interval for a product.",
+                action: newButton,
               }
         }
       />

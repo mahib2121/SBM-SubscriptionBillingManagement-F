@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { Plus, Users } from "lucide-react";
 
+import { ClearFiltersButton } from "@/components/shared/clear-filters";
 import { columnHelper, DataTable, TableLink } from "@/components/shared/data-table";
 import { DateText } from "@/components/shared/date-text";
 import { FilterBar } from "@/components/shared/filter-bar";
@@ -20,6 +21,7 @@ const columns = col.columns([
   col.display({
     id: "name",
     header: "Customer",
+    meta: { skeletonLines: 2 },
     cell: ({ row }) => (
       <div className="grid min-w-40 gap-0.5">
         <TableLink href={`/customers/${row.original.id}`}>{row.original.name}</TableLink>
@@ -84,11 +86,12 @@ export function CustomerList() {
         itemLabel="customers"
         empty={
           params.search
-            ? { title: "No matching customers", description: "Try a different name, email or company." }
+            ? { title: "No matching customers", description: "Try a different name, email or company.", action: <ClearFiltersButton /> }
             : {
                 icon: Users,
                 title: "No customers yet",
                 description: "Add a customer, then subscribe them to a plan.",
+                action: createButton,
               }
         }
       />

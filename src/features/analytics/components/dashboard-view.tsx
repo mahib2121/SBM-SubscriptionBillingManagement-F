@@ -3,6 +3,7 @@
 import { PageHeader, useListParams, useSetListParams } from "@/components/shared";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useMerchantLocale } from "@/features/merchant/hooks";
+import { useSimulationClock } from "@/features/simulation/hooks";
 import { formatDate } from "@/lib/format";
 
 import { useAnalyticsSummary, useBillingCurrencies } from "../hooks";
@@ -41,6 +42,8 @@ export function DashboardView() {
 
   const summary = useAnalyticsSummary(currency);
   const asOf = summary.data?.asOf;
+  // Same check as TopBar: only say "simulated" when the sandbox clock is actually set.
+  const clock = useSimulationClock();
 
   return (
     <div className="grid gap-6">
@@ -50,7 +53,7 @@ export function DashboardView() {
           asOf ? (
             <>
               As of {formatDate(asOf, locale.timezone)}
-              {locale.isSandbox && <span className="text-warning">, simulated</span>}
+              {clock.data?.isSimulated && <span className="text-warning">, simulated</span>}
             </>
           ) : (
             "Revenue, subscriptions and renewals at a glance."

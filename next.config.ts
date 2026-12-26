@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
+const API_ORIGIN = process.env.API_ORIGIN ?? "http://localhost:5000";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +10,16 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    // Browser calls /api/v1/* on the frontend origin; Next forwards it to Express.
+    // Cookies therefore stay first-party (see plan section 0.3).
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${API_ORIGIN}/api/v1/:path*`,
+      },
+    ];
   },
 };
 

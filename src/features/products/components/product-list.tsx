@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 
+import { ClearFiltersButton } from "@/components/shared/clear-filters";
 import { columnHelper, DataTable, TableLink } from "@/components/shared/data-table";
 import { DateText } from "@/components/shared/date-text";
 import { FilterBar } from "@/components/shared/filter-bar";
@@ -24,6 +25,7 @@ const columns = col.columns([
   col.display({
     id: "name",
     header: "Product",
+    meta: { skeletonLines: 2 },
     cell: ({ row }) => (
       <div className="grid max-w-md min-w-0 gap-0.5">
         <TableLink href={`/products/${row.original.id}`} className="truncate">
@@ -88,8 +90,12 @@ export function ProductList() {
         itemLabel="products"
         empty={
           filtered
-            ? { title: "No products match these filters", description: "Try a different search or clear the filters." }
-            : { title: "No products yet", description: "Create your first product, then add plans with prices." }
+            ? {
+                title: "No products match these filters",
+                description: "Try a different search or clear the filters.",
+                action: <ClearFiltersButton />,
+              }
+            : { title: "No products yet", description: "Create your first product, then add plans with prices.", action: newButton }
         }
       />
     </div>

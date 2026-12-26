@@ -3,7 +3,8 @@
 @AGENTS.md
 
 Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind 4, shadcn-style UI on Radix,
-TanStack Query v5, TanStack Table v9, React Hook Form + Zod 4, Zustand, date-fns-tz, sonner.
+TanStack Query v5, TanStack Table v9, React Hook Form + Zod 4, Zustand, date-fns-tz, sonner,
+gsap, lenis, next-themes.
 
 ## Sources of truth
 
@@ -18,7 +19,8 @@ TanStack Query v5, TanStack Table v9, React Hook Form + Zod 4, Zustand, date-fns
 ```
 src/
 ├─ app/
-│  ├─ (auth)/        login, register, onboarding — centered card, no sidebar
+│  ├─ (marketing)/   public home page at / — nav, sections, Lenis smooth scroll
+│  ├─ (auth)/        login, register, onboarding — form + product picture, no sidebar
 │  ├─ (public)/      pay/[token], payment/success|cancelled, invitations/accept — no login
 │  ├─ (dashboard)/   sidebar + top bar + MerchantGate; every page wrapped in Suspense
 │  └─ layout.tsx     fonts + AppProviders (Query, Tooltip, Toaster)
@@ -43,7 +45,7 @@ src/
 - Query keys start with `[merchantId, "<feature>", ...]` (`mk()` in `@/lib/query-keys`).
 - Roles: `OWNER` and `ADMIN` only. Hide UI with `RoleGate`; the API is the real check.
 - Stripe is the only gateway. No SSLCommerz/bKash/Nagad text in the UI, no gateway settings page.
-- Visual style: neutral greys, one blue accent (`--primary`), no gradients, no emoji.
+- Visual style: neutral greys, one blue accent (`--primary`), no gradients, no emoji. Colours only from tokens, and every screen must work in light and dark. GSAP (from `@/lib/gsap`) and Lenis are for the home page only. See `UI_REDESIGN.md`.
 - Client components start with `"use client"`. Avoid `any`.
 
 ## Commands

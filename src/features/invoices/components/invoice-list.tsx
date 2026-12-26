@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { FileText } from "lucide-react";
 
 import {
+  ClearFiltersButton,
   columnHelper,
   DataTable,
   DateText,
@@ -13,6 +15,7 @@ import {
   TableLink,
   useListParams,
 } from "@/components/shared";
+import { Button } from "@/components/ui/button";
 import { INVOICE_STATUSES } from "@/types/api";
 
 import { useInvoices } from "../hooks";
@@ -33,6 +36,7 @@ const columns = col.columns([
   col.display({
     id: "customer",
     header: "Customer",
+    meta: { skeletonLines: 2 },
     cell: ({ row }) => (
       <div className="grid min-w-0 max-w-56">
         <span className="truncate">{row.original.billToName}</span>
@@ -100,11 +104,21 @@ export function InvoiceList() {
         itemLabel="invoices"
         empty={
           filtered
-            ? { icon: FileText, title: "No matching invoices", description: "Try a different search, status or date range." }
+            ? {
+                icon: FileText,
+                title: "No matching invoices",
+                description: "Try a different search, status or date range.",
+                action: <ClearFiltersButton />,
+              }
             : {
                 icon: FileText,
                 title: "No invoices yet",
                 description: "Invoices appear here when subscriptions bill.",
+                action: (
+                  <Button asChild size="sm" variant="outline">
+                    <Link href="/subscriptions">Go to subscriptions</Link>
+                  </Button>
+                ),
               }
         }
       />

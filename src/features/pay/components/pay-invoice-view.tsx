@@ -25,7 +25,7 @@ export function PayInvoiceView({ token, invoice }: { token: string; invoice: Pay
   return (
     <article className="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border bg-card shadow-xs">
       {/* Merchant + status */}
-      <header className="flex items-start justify-between gap-4 border-b px-5 py-5 sm:px-8">
+      <header className="flex items-start justify-between gap-4 border-b px-5 py-4 sm:px-8 sm:py-5">
         <div className="flex min-w-0 items-center gap-3">
           {invoice.merchant.logoUrl ? (
             // Merchant logos come from arbitrary hosts, so next/image remotePatterns can't cover them.
@@ -54,7 +54,7 @@ export function PayInvoiceView({ token, invoice }: { token: string; invoice: Pay
       </header>
 
       {/* Amount due hero */}
-      <section className="grid gap-1 px-5 pt-6 sm:px-8">
+      <section className="grid gap-1 px-5 pt-5 sm:px-8 sm:pt-6">
         <p className="text-sm text-muted-foreground">
           {invoice.status === "PAID" ? "Amount paid" : invoice.status === "VOID" ? "Invoice total" : "Amount due"}
         </p>
@@ -66,6 +66,11 @@ export function PayInvoiceView({ token, invoice }: { token: string; invoice: Pay
             {invoice.status === "OVERDUE" ? "Was due" : "Due"} {date(invoice.dueDate)}
           </p>
         )}
+      </section>
+
+      {/* Action / outcome, right under the amount so both fit on a phone screen without scrolling */}
+      <section data-pay-action className="px-5 pt-5 pb-1 sm:px-8">
+        <PayAction token={token} invoice={invoice} date={date} />
       </section>
 
       {/* Details */}
@@ -116,11 +121,6 @@ export function PayInvoiceView({ token, invoice }: { token: string; invoice: Pay
           )}
         </dl>
       </section>
-
-      {/* Action / outcome */}
-      <footer className="border-t bg-muted/30 px-5 py-6 sm:px-8">
-        <PayAction token={token} invoice={invoice} date={date} />
-      </footer>
     </article>
   );
 }

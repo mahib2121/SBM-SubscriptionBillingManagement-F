@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import type { AnalyticsSummary } from "../types";
 
 interface TileProps {
+  /** Rows the tile spans in its subgrid: label and value, plus a hint row when the group has hints. */
+  rows: 2 | 3;
   label: string;
   value: React.ReactNode;
   hint?: React.ReactNode;
@@ -17,26 +19,40 @@ interface TileProps {
   tone?: "danger";
 }
 
-function Tile({ label, value, hint, href, large, tone }: TileProps) {
+/**
+ * Tiles are CSS subgrids of their row, so every tile in a row shares the label, value and hint
+ * tracks: equal heights, and the numbers sit on one baseline even when a label wraps.
+ */
+function Tile({ rows, label, value, hint, href, large, tone }: TileProps) {
   const body = (
     <>
-      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className="self-end text-sm text-muted-foreground">{label}</p>
       <p
+        data-kpi-value
         className={cn(
-          "font-semibold tracking-tight break-words",
+          "tabular font-semibold tracking-tight break-words",
           large ? "text-2xl sm:text-3xl" : "text-xl",
           tone === "danger" && "text-danger",
         )}
       >
         {value}
       </p>
-      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+      {rows === 3 && <p className="text-xs text-muted-foreground">{hint}</p>}
     </>
   );
-  const cls = "grid content-start gap-1 rounded-lg border bg-card p-4 shadow-xs";
+  const cls = cn(
+    "grid grid-rows-subgrid gap-1 rounded-lg border bg-card p-4 shadow-xs",
+    rows === 3 ? "row-span-3" : "row-span-2",
+  );
   if (href) {
     return (
-      <Link href={href} className={cn(cls, "transition-colors hover:border-primary/40 hover:bg-accent/40")}>
+      <Link
+        href={href}
+        className={cn(
+          cls,
+          "transition-colors duration-150 hover:border-primary/40 hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+        )}
+      >
         {body}
       </Link>
     );
@@ -85,9 +101,10 @@ export function KpiCards({
   return (
     <div className="grid gap-3">
       <div className="grid gap-3 sm:grid-cols-3">
-        <Tile label="MRR" large value={<Money amount={s.mrr} currency={s.currency} />} />
-        <Tile label="ARR" large value={<Money amount={s.arr} currency={s.currency} />} />
+        <Tile rows={3} label="MRR" large value={<Money amount={s.mrr} currency={s.currency} />} />
+        <Tile rows={3} label="ARR" large value={<Money amount={s.arr} currency={s.currency} />} />
         <Tile
+          rows={3}
           label="Overdue"
           large
           tone={s.overdueInvoices > 0 ? "danger" : undefined}
@@ -97,12 +114,12 @@ export function KpiCards({
         />
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-        <Tile label="Active" value={count(s.activeSubscriptions)} href="/subscriptions?status=ACTIVE" />
-        <Tile label="Trialing" value={count(s.trialing)} href="/subscriptions?status=TRIALING" />
-        <Tile label="Past due" value={count(s.pastDue)} href="/subscriptions?status=PAST_DUE" />
-        <Tile label="New this month" value={count(s.newThisMonth)} />
-        <Tile label="Canceled this month" value={count(s.canceledThisMonth)} />
-        <Tile label="Renewals in 30 days" value={count(s.renewalsNext30Days)} />
+        <Tile rows={2} label="Active" value={count(s.activeSubscriptions)} href="/subscriptions?status=ACTIVE" />
+        <Tile rows={2} label="Trialing" value={count(s.trialing)} href="/subscriptions?status=TRIALING" />
+        <Tile rows={2} label="Past due" value={count(s.pastDue)} href="/subscriptions?status=PAST_DUE" />
+        <Tile rows={2} label="New this month" value={count(s.newThisMonth)} />
+        <Tile rows={2} label="Canceled this month" value={count(s.canceledThisMonth)} />
+        <Tile rows={2} label="Renewals in 30 days" value={count(s.renewalsNext30Days)} />
       </div>
     </div>
   );

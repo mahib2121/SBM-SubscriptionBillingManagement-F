@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const API_ORIGIN = process.env.API_ORIGIN ?? "http://localhost:5000";
+const API_ORIGIN = process.env.API_ORIGIN;
 
 const nextConfig: NextConfig = {
   experimental: {

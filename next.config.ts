@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const API_ORIGIN = process.env.API_ORIGIN ?? "http://localhost:5000";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    proxyTimeout: 60_000,
+  },
   turbopack: {
     rules: {
       "*.css": {

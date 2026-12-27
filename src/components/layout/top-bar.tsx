@@ -2,10 +2,12 @@
 
 import { useSimulationClock } from "@/features/simulation/hooks";
 
+import { LedgerlyAiDrawer } from "@/LedgerlyAI/LedgerlyAiDrawer";
+import { DashboardNotifications } from "@/features/notifications/components/dashboard-notifications";
 import { MerchantSwitcher } from "./merchant-switcher";
 import { MobileNav } from "./mobile-nav";
 import { SandboxBadge } from "./sandbox-badge";
-import { ThemeToggle } from "./theme-toggle";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { UserMenu } from "./user-menu";
 
 export function TopBar() {
@@ -17,6 +19,8 @@ export function TopBar() {
       <MerchantSwitcher />
       <div className="ml-auto flex items-center gap-2">
         <SandboxBadge asOf={clock.data?.isSimulated ? clock.data.simulatedNow : null} />
+        <LedgerlyAiDrawer />
+        <DashboardNotifications />
         <ThemeToggle />
         <UserMenu />
       </div>

@@ -4,7 +4,7 @@ import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Brand } from "@/components/layout/brand";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,

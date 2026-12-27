@@ -1,5 +1,5 @@
 import { Brand } from "@/components/layout/brand";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { InvoicePaper, MrrStrip } from "@/features/marketing/components/product-pictures";
 
 /**

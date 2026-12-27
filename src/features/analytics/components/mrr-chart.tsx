@@ -1,6 +1,6 @@
 "use client";
 
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { Money } from "@/components/shared";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -20,11 +20,22 @@ export function MrrChart({ currency }: { currency?: string }) {
   const series = q.data;
   const points: Point[] = (series?.months ?? []).map((m) => ({ ...m, value: plotValue(m.mrr), label: monthLabel(m.month) }));
   const cur = series?.currency ?? currency;
+  const latest = points[points.length - 1];
 
   return (
     <ChartCard
       title="Monthly recurring revenue"
       description={cur ? `Last 12 months, ${cur}` : "Last 12 months"}
+      headerRight={
+        latest ? (
+          <div className="hidden items-center gap-2 sm:flex">
+            <span className="size-2 rounded-full bg-primary" aria-hidden />
+            <span className="tabular text-sm font-semibold text-foreground">
+              <Money amount={latest.mrr} currency={cur} />
+            </span>
+          </div>
+        ) : undefined
+      }
       isLoading={q.isLoading}
       error={q.error}
       onRetry={() => q.refetch()}
@@ -32,9 +43,15 @@ export function MrrChart({ currency }: { currency?: string }) {
       emptyDescription="MRR appears once subscriptions are active."
       chart={
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={points} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
-            <CartesianGrid vertical={false} stroke={GRID_STROKE} />
-            <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} axisLine={false} minTickGap={16} />
+          <AreaChart data={points} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
+            <defs>
+              <linearGradient id="mrrAreaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={SERIES_COLOR} stopOpacity={0.22} />
+                <stop offset="95%" stopColor={SERIES_COLOR} stopOpacity={0.01} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid vertical={false} stroke={GRID_STROKE} strokeDasharray="3 4" />
+            <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} axisLine={false} minTickGap={16} dy={6} />
             <YAxis
               tick={AXIS_TICK}
               tickLine={false}
@@ -44,7 +61,7 @@ export function MrrChart({ currency }: { currency?: string }) {
               allowDecimals={false}
             />
             <Tooltip
-              cursor={{ stroke: "var(--muted-foreground)", strokeWidth: 1 }}
+              cursor={{ stroke: SERIES_COLOR, strokeWidth: 1, strokeDasharray: "3 3" }}
               content={({ active, payload }) => {
                 const p = payload?.[0]?.payload as Point | undefined;
                 if (!active || !p) return null;
@@ -59,19 +76,22 @@ export function MrrChart({ currency }: { currency?: string }) {
                 );
               }}
             />
-            <Line
+            <Area
               type="monotone"
               dataKey="value"
               name="MRR"
               stroke={SERIES_COLOR}
-              strokeWidth={2}
+              strokeWidth={2.5}
+              fill="url(#mrrAreaFill)"
               strokeLinecap="round"
               strokeLinejoin="round"
               dot={false}
-              activeDot={{ r: 5, fill: SERIES_COLOR, stroke: "var(--card)", strokeWidth: 2 }}
-              isAnimationActive={false}
+              activeDot={{ r: 5.5, fill: SERIES_COLOR, stroke: "var(--card)", strokeWidth: 2.5 }}
+              isAnimationActive
+              animationDuration={650}
+              animationEasing="ease-out"
             />
-          </LineChart>
+          </AreaChart>
         </ResponsiveContainer>
       }
       table={
@@ -85,7 +105,7 @@ export function MrrChart({ currency }: { currency?: string }) {
           </TableHeader>
           <TableBody>
             {points.map((p) => (
-              <TableRow key={p.month}>
+              <TableRow key={p.month} className="border-dashed">
                 <TableCell>{monthLabel(p.month, true)}</TableCell>
                 <TableCell className="text-right">
                   <Money amount={p.mrr} currency={cur} />

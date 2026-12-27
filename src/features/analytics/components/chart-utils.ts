@@ -22,7 +22,8 @@ export function plotValue(amount: string | null | undefined): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** Shared Recharts styling: recessive hairline grid and muted ticks. */
+/** Shared Recharts styling: recessive dashed grid and crisp muted ticks. */
 export const AXIS_TICK = { fill: "var(--muted-foreground)", fontSize: 12 } as const;
 export const GRID_STROKE = "var(--border)";
 export const SERIES_COLOR = "var(--primary)";
+export const MUTED_BAR_COLOR = "var(--chart-bar-muted)";

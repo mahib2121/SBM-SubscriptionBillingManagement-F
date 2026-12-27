@@ -49,12 +49,17 @@ export function RenewalsTable() {
   const q = useUpcomingRenewals({ days: 30, page: params.page, limit: params.limit });
 
   return (
-    <section className="grid gap-3" aria-labelledby="renewals-heading">
+    <section
+      className="surface-card grid gap-3 p-4"
+      aria-labelledby="renewals-heading"
+    >
       <div className="grid gap-0.5">
-        <h2 id="renewals-heading" className="font-semibold">
+        <h2 id="renewals-heading" className="text-sm font-semibold tracking-tight text-foreground">
           Upcoming renewals
         </h2>
-        <p className="text-sm text-muted-foreground">Subscriptions that bill in the next 30 days, soonest first.</p>
+        <p className="text-xs text-muted-foreground">
+          Subscriptions that bill in the next 30 days, soonest first.
+        </p>
       </div>
       <DataTable
         columns={columns}

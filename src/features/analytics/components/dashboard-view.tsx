@@ -16,7 +16,10 @@ function CurrencyPicker({ value, options }: { value: string; options: string[] }
   const setParams = useSetListParams();
   return (
     <Select value={value} onValueChange={(v) => setParams({ currency: v })}>
-      <SelectTrigger className="w-28" aria-label="Currency">
+      <SelectTrigger
+        className="h-9 w-28 rounded-full border-border bg-card text-xs font-medium shadow-xs transition-colors hover:bg-secondary"
+        aria-label="Currency"
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -46,36 +49,42 @@ export function DashboardView() {
   const clock = useSimulationClock();
 
   return (
-    <div className="grid gap-6">
-      <PageHeader
-        title="Dashboard"
-        description={
-          asOf ? (
-            <>
-              As of {formatDate(asOf, locale.timezone)}
-              {clock.data?.isSimulated && <span className="text-warning">, simulated</span>}
-            </>
-          ) : (
-            "Revenue, subscriptions and renewals at a glance."
-          )
-        }
-        actions={
-          options.length > 1 ? (
-            <CurrencyPicker value={currency ?? summary.data?.currency ?? locale.currency.toUpperCase()} options={options} />
-          ) : undefined
-        }
-      />
-      <KpiCards
-        summary={summary.data}
-        isLoading={summary.isLoading}
-        error={summary.error}
-        onRetry={() => summary.refetch()}
-      />
-      <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid gap-3.5">
+      <div className="dashboard-enter">
+        <PageHeader
+          title="Dashboard"
+          description={
+            asOf ? (
+              <>
+                As of {formatDate(asOf, locale.timezone)}
+                {clock.data?.isSimulated && <span className="text-warning">, simulated</span>}
+              </>
+            ) : (
+              "Revenue, subscriptions and renewals at a glance."
+            )
+          }
+          actions={
+            options.length > 1 ? (
+              <CurrencyPicker value={currency ?? summary.data?.currency ?? locale.currency.toUpperCase()} options={options} />
+            ) : undefined
+          }
+        />
+      </div>
+      <div className="dashboard-enter dashboard-enter-1">
+        <KpiCards
+          summary={summary.data}
+          isLoading={summary.isLoading}
+          error={summary.error}
+          onRetry={() => summary.refetch()}
+        />
+      </div>
+      <div className="dashboard-enter dashboard-enter-2 grid gap-3 lg:grid-cols-2">
         <MrrChart currency={currency} />
         <ChurnChart currency={currency} />
       </div>
-      <RenewalsTable />
+      <div className="dashboard-enter dashboard-enter-3">
+        <RenewalsTable />
+      </div>
     </div>
   );
 }

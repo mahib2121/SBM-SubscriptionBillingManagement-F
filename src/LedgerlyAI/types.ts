@@ -15,6 +15,13 @@ export interface AiChatResponse {
   sources: AiSource[];
 }
 
+export interface AiPublicChatResponse {
+  reply: string;
+  mode: "direct" | "ai";
+}
+
+export type LedgerlyAiMode = "dashboard" | "public";
+
 export interface AiTranscribeResponse {
   text: string;
 }

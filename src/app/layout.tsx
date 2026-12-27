@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { PointerGlow } from "@/components/shared/pointer-glow";
 import { AppProviders } from "@/providers/app-providers";
 import { ThemeProvider } from "@/providers/theme-provider";
 
@@ -25,7 +26,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans`}>
         <ThemeProvider>
-          <AppProviders>{children}</AppProviders>
+          <PointerGlow />
+          <div className="relative z-10 min-h-dvh">
+            <AppProviders>{children}</AppProviders>
+          </div>
         </ThemeProvider>
       </body>
     </html>

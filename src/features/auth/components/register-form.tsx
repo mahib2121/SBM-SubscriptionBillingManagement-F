@@ -21,6 +21,7 @@ import { applyFieldErrors, getApiError, getErrorMessage } from "@/lib/errors";
 
 import { useRegister } from "../hooks";
 import { registerSchema, type RegisterInput } from "../schemas";
+import { GoogleAuthSection } from "./google-button";
 
 export function RegisterForm() {
   const params = useSearchParams();
@@ -50,6 +51,7 @@ export function RegisterForm() {
   return (
     <Form {...form}>
       <form onSubmit={onSubmit} className="grid gap-4" noValidate>
+        <GoogleAuthSection />
         {form.formState.errors.root?.message && (
           <div role="alert" className="rounded-md border border-danger/20 bg-danger-soft px-3 py-2 text-sm text-danger">
             {form.formState.errors.root.message}

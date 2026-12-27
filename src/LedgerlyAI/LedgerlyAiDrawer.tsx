@@ -17,15 +17,22 @@ import { cn } from "@/lib/utils";
 
 import { ledgerlyAiApi } from "./api";
 import { MessageRenderer } from "./MessageRenderer";
-import type { AiHistoryItem, ChatMessage } from "./types";
+import type { AiHistoryItem, ChatMessage, LedgerlyAiMode } from "./types";
 import { useVoiceToText } from "./useVoiceToText";
 
-const QUICK_PROMPTS = [
-  "Give me a quick summary of our business",
-  "Which invoices are overdue right now?",
-  "amader koyta subscription past due ache?",
-  "আমাদের চালু প্ল্যানগুলো কী কী?",
-] as const;
+const DASHBOARD_QUICK_PROMPTS: ReadonlyArray<{ label: string; faqId?: string }> = [
+  { label: "Give me a quick summary of our business" },
+  { label: "Which invoices are overdue right now?" },
+  { label: "amader koyta subscription past due ache?" },
+  { label: "আমাদের চালু প্ল্যানগুলো কী কী?" },
+];
+
+const PUBLIC_QUICK_PROMPTS: ReadonlyArray<{ label: string; faqId?: string }> = [
+  { label: "What are Ledgerly's pricing plans?", faqId: "pricing_plans" },
+  { label: "How does billing and Stripe payment work?", faqId: "customer_payment" },
+  { label: "Ledgerly te ki ki feature ache?", faqId: "what_is_ledgerly" },
+  { label: "কাস্টমাররা কীভাবে ইনভয়েস পেমেন্ট করবে?", faqId: "customer_payment" },
+];
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(false);
@@ -51,7 +58,13 @@ function formatTime() {
   return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
-export function LedgerlyAiDrawer() {
+interface LedgerlyAiDrawerProps {
+  mode?: LedgerlyAiMode;
+  triggerClassName?: string;
+}
+
+export function LedgerlyAiDrawer({ mode = "dashboard", triggerClassName }: LedgerlyAiDrawerProps = {}) {
+  const isPublic = mode === "public";
   const isMobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -61,6 +74,12 @@ export function LedgerlyAiDrawer() {
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listEndRef = useRef<HTMLDivElement | null>(null);
+  const messageIdRef = useRef(0);
+
+  const nextMessageId = (prefix: "u" | "a") => {
+    messageIdRef.current += 1;
+    return `${prefix}-${messageIdRef.current}`;
+  };
 
   const voice = useVoiceToText({
     onTranscript: (text) => {
@@ -73,25 +92,25 @@ export function LedgerlyAiDrawer() {
 
   // Cancel active recording / transcription if drawer closes
   useEffect(() => {
-    if (!open && voice.status !== "idle") {
+    if (!isPublic && !open && voice.status !== "idle") {
       voice.cancelTranscription();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, isPublic]);
 
   useEffect(() => {
     listEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isLoading]);
 
-  const handleSend = async (overrideText?: string) => {
+  const handleSend = async (overrideText?: string, faqId?: string) => {
     const text = (overrideText ?? input).trim();
-    if (!text || isLoading || voice.status !== "idle") return;
+    if (!text || isLoading || (!isPublic && voice.status !== "idle")) return;
 
     setChatError(null);
     voice.clearError();
 
     const userMessage: ChatMessage = {
-      id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: nextMessageId("u"),
       role: "user",
       content: text,
       timestamp: formatTime(),
@@ -107,29 +126,50 @@ export function LedgerlyAiDrawer() {
     setIsLoading(true);
 
     try {
-      const res = await ledgerlyAiApi.chat(text, history);
-      const assistantMessage: ChatMessage = {
-        id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        role: "assistant",
-        content: res.reply,
-        sources: res.sources,
-        timestamp: formatTime(),
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-    } catch (err) {
-      const apiErr = getApiError(err);
-      if (apiErr.code === "AI_NOT_CONFIGURED") {
-        setChatError("Ledgerly AI is not configured yet. Add GEMINI_API_KEY in the backend .env file.");
+      if (isPublic) {
+        const res = await ledgerlyAiApi.publicChat(text, history, faqId);
+        const assistantMessage: ChatMessage = {
+          id: nextMessageId("a"),
+          role: "assistant",
+          content: res.reply,
+          timestamp: formatTime(),
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
       } else {
-        setChatError(apiErr.message || "Could not get a response right now. Please try again.");
+        const res = await ledgerlyAiApi.chat(text, history);
+        const assistantMessage: ChatMessage = {
+          id: nextMessageId("a"),
+          role: "assistant",
+          content: res.reply,
+          sources: res.sources,
+          timestamp: formatTime(),
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
+      }
+    } catch (err) {
+      if (isPublic) {
+        const pubErr = err as Error & { code?: string };
+        if (pubErr.code === "AI_NOT_CONFIGURED") {
+          setChatError("Ledgerly AI is not configured yet. Please try one of the quick questions above.");
+        } else {
+          setChatError(pubErr.message || "Could not get a response right now. Please try again.");
+        }
+      } else {
+        const apiErr = getApiError(err);
+        if (apiErr.code === "AI_NOT_CONFIGURED") {
+          setChatError("Ledgerly AI is not configured yet. Add GEMINI_API_KEY in the backend .env file.");
+        } else {
+          setChatError(apiErr.message || "Could not get a response right now. Please try again.");
+        }
       }
     } finally {
       setIsLoading(false);
     }
   };
 
-  const canSend = input.trim().length > 0 && !isLoading && voice.status === "idle";
-  const displayError = voice.error || chatError;
+  const quickPrompts = isPublic ? PUBLIC_QUICK_PROMPTS : DASHBOARD_QUICK_PROMPTS;
+  const canSend = input.trim().length > 0 && !isLoading && (isPublic || voice.status === "idle");
+  const displayError = (isPublic ? null : voice.error) || chatError;
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -138,7 +178,10 @@ export function LedgerlyAiDrawer() {
           type="button"
           variant="outline"
           size="sm"
-          className="h-8 gap-1.5 rounded-full border-border bg-card px-3 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground sm:px-3.5 sm:text-sm"
+          className={cn(
+            "h-8 gap-1.5 rounded-full border-border bg-card px-3 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground sm:px-3.5 sm:text-sm",
+            triggerClassName,
+          )}
         >
           <Sparkles className="size-3.5 text-muted-foreground" aria-hidden />
           <span>Ask Ledgerly AI</span>
@@ -147,10 +190,10 @@ export function LedgerlyAiDrawer() {
       <SheetContent
         side={isMobile ? "bottom" : "right"}
         className={cn(
-          "gap-0 overflow-hidden p-0 transition-transform duration-300 ease-out data-[state=closed]:duration-200 data-[state=open]:duration-300",
+          "gap-0 overflow-hidden bg-card/68 p-0 backdrop-blur-2xl transition-transform duration-300 ease-out data-[state=closed]:duration-200 data-[state=open]:duration-300 dark:bg-card/60",
           isMobile
-            ? "h-[90dvh] w-full rounded-t-2xl border-t"
-            : "inset-y-0 right-0 h-dvh w-[30vw] min-w-[340px] rounded-l-2xl border-l sm:max-w-none",
+            ? "inset-x-2 bottom-2 h-[88dvh] w-[calc(100%-1rem)] rounded-2xl border border-border/60 shadow-2xl"
+            : "inset-y-2.5 right-2.5 h-[calc(100dvh-1.25rem)] w-[30vw] min-w-[340px] rounded-2xl border border-border/60 shadow-2xl sm:max-w-none",
         )}
       >
         {/* Header (strictly monochrome icons) */}
@@ -178,27 +221,34 @@ export function LedgerlyAiDrawer() {
             </button>
           )}
           <SheetDescription className="sr-only">
-            Read-only assistant that answers questions using the data your role can access.
+            {isPublic
+              ? "Public product guide answering general questions about Ledgerly."
+              : "Read-only assistant that answers questions using the data your role can access."}
           </SheetDescription>
         </SheetHeader>
 
         {/* Messages area */}
-        <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-5">
+        <div
+          data-lenis-prevent
+          className="flex flex-1 flex-col gap-3 overflow-y-auto p-5"
+        >
           {messages.length === 0 ? (
             <div className="flex flex-col gap-4">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Ask about your subscriptions, invoices, customers, payments, or revenue in English, Bangla, or Banglish.
+              <p className="text-sm leading-relaxed text-foreground">
+                {isPublic
+                  ? "Ask general questions about Ledgerly plans, pricing, invoices, or Stripe payments in English, Bangla, or Banglish."
+                  : "Ask about your subscriptions, invoices, customers, payments, or revenue in English, Bangla, or Banglish."}
               </p>
               <div className="flex flex-col gap-2">
-                {QUICK_PROMPTS.map((prompt) => (
+                {quickPrompts.map((prompt) => (
                   <button
-                    key={prompt}
+                    key={prompt.label}
                     type="button"
-                    disabled={isLoading || voice.status !== "idle"}
-                    onClick={() => void handleSend(prompt)}
+                    disabled={isLoading || (!isPublic && voice.status !== "idle")}
+                    onClick={() => void handleSend(prompt.label, prompt.faqId)}
                     className="rounded-xl border border-border bg-background px-3 py-2 text-left text-xs text-foreground transition-colors hover:bg-muted disabled:opacity-50"
                   >
-                    {prompt}
+                    {prompt.label}
                   </button>
                 ))}
               </div>
@@ -235,7 +285,7 @@ export function LedgerlyAiDrawer() {
           {isLoading && (
             <div className="mr-auto flex items-center gap-2 rounded-2xl rounded-bl-md border border-border bg-card px-3.5 py-2.5 text-xs text-muted-foreground">
               <Loader2 className="size-3.5 animate-spin" aria-hidden />
-              <span>Checking your records...</span>
+              <span>{isPublic ? "Finding the answer..." : "Checking your records..."}</span>
             </div>
           )}
 
@@ -243,7 +293,7 @@ export function LedgerlyAiDrawer() {
         </div>
 
         {/* Composer bar */}
-        <div className="border-t bg-card p-3 sm:p-4">
+        <div className="bg-transparent p-3 sm:p-4">
           {displayError && (
             <div
               role="alert"
@@ -266,39 +316,41 @@ export function LedgerlyAiDrawer() {
 
           <div
             className={cn(
-              "flex items-center gap-2 rounded-2xl border bg-background px-2 py-1.5 shadow-xs transition-colors",
+              "flex items-center gap-2 rounded-full border bg-card px-2 py-1.5 transition-colors",
               voice.status === "recording"
                 ? "border-foreground/50 ring-2 ring-ring/20"
                 : "border-input focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20",
             )}
           >
-            {/* Microphone button before the text field */}
-            <button
-              type="button"
-              disabled={voice.status === "transcribing" || isLoading}
-              onClick={
-                voice.status === "recording"
-                  ? voice.stopRecording
-                  : () => void voice.startRecording()
-              }
-              aria-label={voice.status === "recording" ? "Stop recording" : "Record voice message"}
-              title={voice.status === "recording" ? "Stop recording" : "Record voice message"}
-              className={cn(
-                "flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40",
-                voice.status === "recording"
-                  ? "bg-muted text-foreground hover:bg-muted/80"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground",
-              )}
-            >
-              {voice.status === "recording" ? (
-                <Square className="size-4 fill-current" aria-hidden />
-              ) : (
-                <Mic className="size-4" aria-hidden />
-              )}
-            </button>
+            {/* Microphone button (dashboard only; public mode is text-only) */}
+            {!isPublic && (
+              <button
+                type="button"
+                disabled={voice.status === "transcribing" || isLoading}
+                onClick={
+                  voice.status === "recording"
+                    ? voice.stopRecording
+                    : () => void voice.startRecording()
+                }
+                aria-label={voice.status === "recording" ? "Stop recording" : "Record voice message"}
+                title={voice.status === "recording" ? "Stop recording" : "Record voice message"}
+                className={cn(
+                  "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40",
+                  voice.status === "recording"
+                    ? "bg-muted text-foreground hover:bg-muted/80"
+                    : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                )}
+              >
+                {voice.status === "recording" ? (
+                  <Square className="size-4 fill-current" aria-hidden />
+                ) : (
+                  <Mic className="size-4" aria-hidden />
+                )}
+              </button>
+            )}
 
             {/* Center slot: Recording visualizer OR "Converting Speech to Text" pill OR text field */}
-            {voice.status === "recording" ? (
+            {!isPublic && voice.status === "recording" ? (
               <div
                 className="flex h-9 min-w-0 flex-1 items-center gap-2 px-1"
                 role="status"
@@ -319,7 +371,7 @@ export function LedgerlyAiDrawer() {
                   {formatDuration(voice.elapsed)}
                 </span>
               </div>
-            ) : voice.status === "transcribing" ? (
+            ) : !isPublic && voice.status === "transcribing" ? (
               <div className="flex h-9 min-w-0 flex-1 items-center px-1">
                 <div
                   role="status"
@@ -344,6 +396,7 @@ export function LedgerlyAiDrawer() {
                 ref={inputRef}
                 type="text"
                 value={input}
+                maxLength={isPublic ? 500 : 2000}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
@@ -354,7 +407,10 @@ export function LedgerlyAiDrawer() {
                 placeholder="Ask in English, বাংলা, or Banglish..."
                 aria-label="Ask Ledgerly AI"
                 disabled={isLoading}
-                className="h-9 min-w-0 flex-1 bg-transparent px-1 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none disabled:opacity-60"
+                className={cn(
+                  "h-9 min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none disabled:opacity-60",
+                  isPublic ? "px-2" : "px-1",
+                )}
               />
             )}
 
@@ -365,13 +421,15 @@ export function LedgerlyAiDrawer() {
               disabled={!canSend}
               onClick={() => void handleSend()}
               aria-label="Send message"
-              className="size-9 shrink-0 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
+              className="size-9 shrink-0 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
             >
               <ArrowUp className="size-4" aria-hidden />
             </Button>
           </div>
           <p className="mt-2 text-center text-[10px] text-muted-foreground">
-            Read-only assistant · Access controlled by your account role
+            {isPublic
+              ? "Public product guide · No account access"
+              : "Read-only assistant · Access controlled by your account role"}
           </p>
         </div>
       </SheetContent>

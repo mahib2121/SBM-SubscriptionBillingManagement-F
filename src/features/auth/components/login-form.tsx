@@ -13,6 +13,7 @@ import { applyFieldErrors, getApiError, getErrorMessage } from "@/lib/errors";
 
 import { useLogin } from "../hooks";
 import { loginSchema, type LoginInput } from "../schemas";
+import { GoogleAuthSection } from "./google-button";
 
 export function LoginForm() {
   const params = useSearchParams();
@@ -40,6 +41,7 @@ export function LoginForm() {
   return (
     <Form {...form}>
       <form onSubmit={onSubmit} className="grid gap-4" noValidate>
+        <GoogleAuthSection />
         {form.formState.errors.root?.message && (
           <div role="alert" className="rounded-md border border-danger/20 bg-danger-soft px-3 py-2 text-sm text-danger">
             {form.formState.errors.root.message}

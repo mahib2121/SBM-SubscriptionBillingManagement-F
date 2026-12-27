@@ -80,3 +80,21 @@ export function useLogout() {
     },
   });
 }
+
+
+export function useGoogleOAuth() {
+  const redirect = usePostAuthRedirect();
+
+  return useMutation({
+    mutationFn: async ({
+      payload,
+      next,
+    }: {
+      payload: { idToken: string };
+      next?: string | null;
+    }) => {
+      await authApi.googleOAuth(payload);
+      await redirect(next);
+    },
+  });
+}

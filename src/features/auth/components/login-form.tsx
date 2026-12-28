@@ -14,8 +14,12 @@ import { applyFieldErrors, getApiError, getErrorMessage } from "@/lib/errors";
 import { useLogin } from "../hooks";
 import { loginSchema, type LoginInput } from "../schemas";
 // import { GoogleAuthSection } from "./google-button";
+import {
+  DEMO_CREDENTIALS_EVENT,
+  type DemoCredentialSelection,
+} from "./demo-credentials-dropdown";
 import GoogleLoginComponent from "./GoogleLogin";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FieldSeparator } from "@/components/ui/field";
 
 export function LoginForm() {
@@ -29,6 +33,22 @@ export function LoginForm() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [googlePending, setGooglePending] = useState(false);
+
+  useEffect(() => {
+    const handleDemoCredentials = (event: Event) => {
+      const customEvent = event as CustomEvent<DemoCredentialSelection>;
+      if (!customEvent.detail) return;
+      const { email, password } = customEvent.detail;
+      form.clearErrors("root");
+      form.setValue("email", email, { shouldValidate: true, shouldDirty: true });
+      form.setValue("password", password, { shouldValidate: true, shouldDirty: true });
+    };
+
+    window.addEventListener(DEMO_CREDENTIALS_EVENT, handleDemoCredentials);
+    return () => {
+      window.removeEventListener(DEMO_CREDENTIALS_EVENT, handleDemoCredentials);
+    };
+  }, [form]);
 
   const onSubmit = form.handleSubmit(async (values) => {
     try {

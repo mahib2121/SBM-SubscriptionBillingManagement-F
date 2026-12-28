@@ -1,38 +1,106 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import axios from "axios";
 
-import { getApiError } from "@/lib/errors";
-
-import { ledgerlyAiApi } from "./api";
 import type { VoiceStatus } from "./types";
 
 const BAR_COUNT = 16;
 
-interface UseVoiceToTextOptions {
-  onTranscript: (text: string) => void;
+interface SpeechRecognitionAlternativeLike {
+  transcript: string;
 }
 
-export function useVoiceToText({ onTranscript }: UseVoiceToTextOptions) {
+interface SpeechRecognitionResultLike {
+  isFinal: boolean;
+  length: number;
+  [index: number]: SpeechRecognitionAlternativeLike;
+}
+
+interface SpeechRecognitionResultListLike {
+  length: number;
+  [index: number]: SpeechRecognitionResultLike;
+}
+
+interface SpeechRecognitionEventLike {
+  resultIndex: number;
+  results: SpeechRecognitionResultListLike;
+}
+
+interface SpeechRecognitionErrorEventLike {
+  error: string;
+  message?: string;
+}
+
+interface SpeechRecognitionLike {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onerror: ((event: SpeechRecognitionErrorEventLike) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+}
+
+type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
+
+function getSpeechRecognitionConstructor(): SpeechRecognitionConstructor | null {
+  if (typeof window === "undefined") return null;
+  const win = window as unknown as {
+    SpeechRecognition?: SpeechRecognitionConstructor;
+    webkitSpeechRecognition?: SpeechRecognitionConstructor;
+  };
+  return win.SpeechRecognition ?? win.webkitSpeechRecognition ?? null;
+}
+
+interface UseVoiceToTextOptions {
+  onTranscript: (text: string) => void;
+  lang?: string;
+}
+
+function getSpeechErrorMessage(errorCode: string): string {
+  switch (errorCode) {
+    case "not-allowed":
+    case "service-not-allowed":
+      return "Microphone permission was denied. Allow mic access in your browser to use voice.";
+    case "audio-capture":
+      return "No microphone was found. Check your device and try again.";
+    case "network":
+      return "Browser speech recognition hit a network error. Please try again.";
+    case "no-speech":
+      return "Could not hear clear speech. Please try again.";
+    default:
+      return "Could not convert speech to text. Please try again.";
+  }
+}
+
+export function useVoiceToText({ onTranscript, lang = "en-US" }: UseVoiceToTextOptions) {
   const [status, setStatus] = useState<VoiceStatus>("idle");
   const [elapsed, setElapsed] = useState(0);
   const [levels, setLevels] = useState<number[]>(() => Array(BAR_COUNT).fill(0.12));
+  const [liveTranscript, setLiveTranscript] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const rafRef = useRef<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const abortRef = useRef<AbortController | null>(null);
   const cancelledRef = useRef(false);
+  const hadErrorRef = useRef(false);
+  const finalTranscriptRef = useRef("");
+  const interimTranscriptRef = useRef("");
   const onTranscriptRef = useRef(onTranscript);
+  const langRef = useRef(lang);
 
   useEffect(() => {
     onTranscriptRef.current = onTranscript;
   }, [onTranscript]);
+
+  useEffect(() => {
+    langRef.current = lang;
+  }, [lang]);
 
   const releaseHardware = useCallback(() => {
     if (rafRef.current !== null) {
@@ -54,88 +122,58 @@ export function useVoiceToText({ onTranscript }: UseVoiceToTextOptions) {
     setLevels(Array(BAR_COUNT).fill(0.12));
   }, []);
 
+  const resetTranscriptBuffers = useCallback(() => {
+    finalTranscriptRef.current = "";
+    interimTranscriptRef.current = "";
+    setLiveTranscript("");
+  }, []);
+
   const cancelTranscription = useCallback(() => {
     cancelledRef.current = true;
-    if (abortRef.current) {
-      abortRef.current.abort();
-      abortRef.current = null;
+    const recognition = recognitionRef.current;
+    recognitionRef.current = null;
+    if (recognition) {
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onend = null;
+      try {
+        recognition.abort();
+      } catch {
+        // Ignore if already stopped
+      }
     }
     releaseHardware();
+    resetTranscriptBuffers();
     setStatus("idle");
     setElapsed(0);
-  }, [releaseHardware]);
-
-  const transcribeBlob = useCallback(
-    async (blob: Blob) => {
-      if (cancelledRef.current) {
-        setStatus("idle");
-        return;
-      }
-
-      if (blob.size < 256) {
-        setStatus("idle");
-        setError("Recording was too short. Please try speaking again.");
-        return;
-      }
-
-      const controller = new AbortController();
-      abortRef.current = controller;
-      setStatus("transcribing");
-      setError(null);
-
-      try {
-        const result = await ledgerlyAiApi.transcribe(blob, controller.signal);
-        if (cancelledRef.current || controller.signal.aborted) return;
-
-        const text = result.text.trim();
-        if (!text) {
-          setError("Could not hear clear speech. Please try again.");
-        } else {
-          onTranscriptRef.current(text);
-        }
-      } catch (err) {
-        if (cancelledRef.current || axios.isCancel(err) || (err as { name?: string })?.name === "CanceledError") {
-          return;
-        }
-        const apiErr = getApiError(err);
-        if (apiErr.code === "AI_NOT_CONFIGURED") {
-          setError("Voice-to-text is not configured yet. Add GEMINI_API_KEY in backend .env.");
-        } else {
-          setError(apiErr.message || "Could not convert speech to text. Please try again.");
-        }
-      } finally {
-        if (abortRef.current === controller) {
-          abortRef.current = null;
-        }
-        if (!cancelledRef.current) {
-          setStatus("idle");
-        }
-      }
-    },
-    [],
-  );
+  }, [releaseHardware, resetTranscriptBuffers]);
 
   const stopRecording = useCallback(() => {
-    const recorder = mediaRecorderRef.current;
-    if (recorder && recorder.state !== "inactive") {
-      recorder.stop();
+    const recognition = recognitionRef.current;
+    if (recognition) {
+      try {
+        recognition.stop();
+      } catch {
+        recognitionRef.current = null;
+        releaseHardware();
+        setStatus("idle");
+      }
     } else {
       releaseHardware();
       setStatus("idle");
     }
   }, [releaseHardware]);
 
-  const startRecording = useCallback(async () => {
-    setError(null);
-    cancelledRef.current = false;
-
+  const startVisualizer = useCallback(async () => {
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
-      setError("Microphone access is not supported in this browser.");
       return;
     }
-
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (cancelledRef.current || !recognitionRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       streamRef.current = stream;
 
       const audioCtx = new AudioContext();
@@ -160,48 +198,115 @@ export function useVoiceToText({ onTranscript }: UseVoiceToTextOptions) {
         rafRef.current = requestAnimationFrame(tick);
       };
       rafRef.current = requestAnimationFrame(tick);
+    } catch {
+      // Visualizer is optional; SpeechRecognition still handles mic capture & errors.
+    }
+  }, []);
 
-      chunksRef.current = [];
-      const recorder = new MediaRecorder(stream);
-      mediaRecorderRef.current = recorder;
+  const startRecording = useCallback(async () => {
+    setError(null);
+    cancelledRef.current = false;
+    hadErrorRef.current = false;
+    resetTranscriptBuffers();
 
-      recorder.ondataavailable = (event) => {
-        if (event.data.size > 0) chunksRef.current.push(event.data);
-      };
+    const SpeechRecognitionCtor = getSpeechRecognitionConstructor();
+    if (!SpeechRecognitionCtor) {
+      setError("Voice-to-text is not supported in this browser. Try Chrome or Edge.");
+      return;
+    }
 
-      recorder.onstop = () => {
-        const mimeType = recorder.mimeType || "audio/webm";
-        const blob = new Blob(chunksRef.current, { type: mimeType });
-        releaseHardware();
-        void transcribeBlob(blob);
-      };
+    const recognition = new SpeechRecognitionCtor();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = langRef.current;
+    recognitionRef.current = recognition;
 
-      recorder.start();
+    recognition.onresult = (event) => {
+      let interim = "";
+      let finalChunk = "";
+
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        const result = event.results[i];
+        const transcript = result?.[0]?.transcript ?? "";
+        if (result?.isFinal) {
+          finalChunk += transcript;
+        } else {
+          interim += transcript;
+        }
+      }
+
+      if (finalChunk) {
+        finalTranscriptRef.current = `${finalTranscriptRef.current} ${finalChunk}`.replace(/\s+/g, " ").trim();
+      }
+      interimTranscriptRef.current = interim.replace(/\s+/g, " ").trim();
+
+      const combined = [finalTranscriptRef.current, interimTranscriptRef.current].filter(Boolean).join(" ").trim();
+      setLiveTranscript(combined);
+    };
+
+    recognition.onerror = (event) => {
+      if (cancelledRef.current || event.error === "aborted") return;
+      hadErrorRef.current = true;
+      setError(getSpeechErrorMessage(event.error));
+    };
+
+    recognition.onend = () => {
+      const wasCancelled = cancelledRef.current;
+      const hadError = hadErrorRef.current;
+      const finalText = [finalTranscriptRef.current, interimTranscriptRef.current]
+        .filter(Boolean)
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      recognitionRef.current = null;
+      releaseHardware();
+      resetTranscriptBuffers();
+      setStatus("idle");
+      setElapsed(0);
+
+      if (wasCancelled) return;
+
+      if (finalText) {
+        onTranscriptRef.current(finalText);
+      } else if (!hadError) {
+        setError("Could not hear clear speech. Please try again.");
+      }
+    };
+
+    try {
+      recognition.start();
       setElapsed(0);
       setStatus("recording");
 
       timerRef.current = setInterval(() => {
         setElapsed((prev) => prev + 1);
       }, 1000);
-    } catch (err) {
+
+      void startVisualizer();
+    } catch {
+      recognitionRef.current = null;
       releaseHardware();
+      resetTranscriptBuffers();
       setStatus("idle");
-      if (err instanceof DOMException && err.name === "NotAllowedError") {
-        setError("Microphone permission was denied. Allow mic access in Chrome to use voice.");
-      } else {
-        setError("Could not access the microphone. Check your device and try again.");
-      }
+      setError("Could not start voice recognition. Check your microphone and try again.");
     }
-  }, [releaseHardware, transcribeBlob]);
+  }, [releaseHardware, resetTranscriptBuffers, startVisualizer]);
 
   useEffect(() => {
     return () => {
       cancelledRef.current = true;
-      abortRef.current?.abort();
-      const recorder = mediaRecorderRef.current;
-      if (recorder && recorder.state !== "inactive") {
-        recorder.onstop = null;
-        recorder.stop();
+      const recognition = recognitionRef.current;
+      recognitionRef.current = null;
+      if (recognition) {
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.onend = null;
+        try {
+          recognition.abort();
+        } catch {
+          // Ignore if already stopped
+        }
       }
       releaseHardware();
     };
@@ -211,6 +316,7 @@ export function useVoiceToText({ onTranscript }: UseVoiceToTextOptions) {
     status,
     elapsed,
     levels,
+    liveTranscript,
     error,
     clearError: () => setError(null),
     startRecording,

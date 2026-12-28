@@ -349,7 +349,7 @@ export function LedgerlyAiDrawer({ mode = "dashboard", triggerClassName }: Ledge
               </button>
             )}
 
-            {/* Center slot: Recording visualizer OR "Converting Speech to Text" pill OR text field */}
+            {/* Center slot: Live transcript + visualizer while recording OR text field */}
             {!isPublic && voice.status === "recording" ? (
               <div
                 className="flex h-9 min-w-0 flex-1 items-center gap-2 px-1"
@@ -358,15 +358,21 @@ export function LedgerlyAiDrawer({ mode = "dashboard", triggerClassName }: Ledge
                 aria-label="Recording audio"
               >
                 <span className="size-2 shrink-0 animate-pulse rounded-full bg-foreground" />
-                <div className="flex h-6 min-w-0 flex-1 items-center justify-center gap-[3px]">
-                  {voice.levels.map((level, index) => (
-                    <span
-                      key={index}
-                      className="w-[3px] rounded-full bg-foreground/80 transition-[height] duration-75 ease-out"
-                      style={{ height: `${Math.round(level * 24)}px` }}
-                    />
-                  ))}
-                </div>
+                {voice.liveTranscript ? (
+                  <span className="min-w-0 flex-1 truncate text-sm text-foreground">
+                    {voice.liveTranscript}
+                  </span>
+                ) : (
+                  <div className="flex h-6 min-w-0 flex-1 items-center justify-center gap-[3px]">
+                    {voice.levels.map((level, index) => (
+                      <span
+                        key={index}
+                        className="w-[3px] rounded-full bg-foreground/80 transition-[height] duration-75 ease-out"
+                        style={{ height: `${Math.round(level * 24)}px` }}
+                      />
+                    ))}
+                  </div>
+                )}
                 <span className="shrink-0 text-xs font-medium tabular-nums text-muted-foreground">
                   {formatDuration(voice.elapsed)}
                 </span>

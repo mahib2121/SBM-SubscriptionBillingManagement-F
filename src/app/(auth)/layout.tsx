@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Brand } from "@/components/layout/brand";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { DemoCredentialsDropdown } from "@/features/auth/components/demo-credentials-dropdown";
 import { CustomerRegister, PayPhone } from "@/features/marketing/components/hero";
 
 /**
@@ -14,20 +15,44 @@ import { CustomerRegister, PayPhone } from "@/features/marketing/components/hero
  */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-12">
+    <div className="relative grid min-h-dvh overflow-hidden bg-[#08101a] lg:grid-cols-12">
+      {/* Full-page subtle blueprint grid + ambient #2336C9 glows */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-45"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(56,163,232,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(56,163,232,0.08) 1px, transparent 1px)",
+          backgroundSize: "36px 36px",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(600px circle at 72% 24%, rgba(35,54,201,0.38), transparent 60%), radial-gradient(500px circle at 24% 85%, rgba(35,54,201,0.24), transparent 65%)",
+        }}
+      />
+
       {/* Left column: form */}
-      <div className="flex flex-col px-4 py-4 sm:px-8 lg:col-span-5 xl:col-span-5">
-        <header className="flex h-10 items-center justify-between gap-3">
-          <Brand href="/" />
-          <div className="flex items-center gap-3">
+      <div className="relative z-10 flex flex-col px-4 py-4 sm:px-8 lg:col-span-5 xl:col-span-5">
+        <header className="flex h-10 items-center justify-between gap-2 text-white sm:gap-3">
+          <div className="text-white [&_a]:text-white [&_span]:text-white">
+            <Brand href="/" />
+          </div>
+          <DemoCredentialsDropdown />
+          <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#b8c9dc] transition-colors hover:text-white"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               <span className="hidden sm:inline">Back to website</span>
             </Link>
-            <ThemeToggle />
+            <div className="[&_button]:text-white [&_button]:hover:bg-white/10 [&_button]:hover:text-white">
+              <ThemeToggle />
+            </div>
           </div>
         </header>
 
@@ -35,16 +60,16 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <div className="w-full max-w-md">{children}</div>
         </div>
 
-        <footer className="flex items-center justify-center gap-2 pb-1 text-[11px] text-muted-foreground">
-          <Link href="/#questions" className="transition-colors hover:text-foreground">
+        <footer className="flex items-center justify-center gap-2 pb-1 text-[11px] text-[#9eb4cc]">
+          <Link href="/#questions" className="transition-colors hover:text-white">
             Privacy Policy
           </Link>
           <span aria-hidden>·</span>
-          <Link href="/#pricing" className="transition-colors hover:text-foreground">
+          <Link href="/#pricing" className="transition-colors hover:text-white">
             Terms
           </Link>
           <span aria-hidden>·</span>
-          <Link href="/#questions" className="transition-colors hover:text-foreground">
+          <Link href="/#questions" className="transition-colors hover:text-white">
             Contact Support
           </Link>
         </footer>
@@ -53,24 +78,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* Right column: deep-navy live workspace showcase */}
       <aside
         aria-hidden
-        className="relative hidden overflow-hidden border-l border-[#16283d] bg-[#08101a] text-white lg:col-span-7 lg:flex lg:flex-col lg:items-center lg:justify-center lg:px-8 lg:py-10 xl:px-12"
+        className="relative z-10 hidden text-white lg:col-span-7 lg:flex lg:flex-col lg:items-center lg:justify-center lg:px-8 lg:py-10 xl:px-12"
       >
-        {/* Subtle blueprint grid + ambient #2336C9 glows */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-45"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(56,163,232,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(56,163,232,0.08) 1px, transparent 1px)",
-            backgroundSize: "36px 36px",
-          }}
-        />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(600px circle at 72% 24%, rgba(35,54,201,0.38), transparent 60%), radial-gradient(500px circle at 24% 85%, rgba(35,54,201,0.24), transparent 65%)",
-          }}
-        />
 
         <div className="relative z-10 flex w-full max-w-[44rem] flex-col items-center gap-6">
           {/* Top eyebrow */}

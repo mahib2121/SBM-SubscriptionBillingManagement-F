@@ -29,7 +29,7 @@ const CYCLE_STEPS = [
 
 export function BillingCycle() {
   return (
-    <section id="how-it-works" className="scroll-mt-16 border-b bg-muted/40">
+    <section id="how-it-works" className="scroll-mt-16">
       <Reveal className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
         <div data-reveal className="max-w-2xl">
           <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
@@ -40,30 +40,34 @@ export function BillingCycle() {
           </p>
         </div>
 
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-5">
+        <ol className="mt-10 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-5">
           {CYCLE_STEPS.map((s, i) => {
             const last = i === CYCLE_STEPS.length - 1;
             return (
-              <li
-                key={s.title}
-                data-reveal
-                className={cn(
-                  "flex flex-col rounded-lg border bg-card p-5 text-card-foreground",
-                  last && "border-primary",
-                )}
-              >
-                {/* How far through the cycle this step is: a quarter per step. */}
-                <div aria-hidden className="h-1 overflow-hidden rounded-full bg-muted">
-                  <div
-                    className="h-full rounded-full bg-primary"
-                    style={{ width: `${((i + 1) / CYCLE_STEPS.length) * 100}%` }}
-                  />
+              <li key={s.title} data-reveal className="flex">
+                <div
+                  className={cn(
+                    "home-card flex w-full flex-col bg-card p-5 text-card-foreground",
+                    last && "border-primary/60",
+                  )}
+                >
+                  <div className="home-card__shine" aria-hidden />
+                  <div className="home-card__glow" aria-hidden />
+                  <div className="relative z-10 flex flex-1 flex-col">
+                    {/* How far through the cycle this step is: a quarter per step. */}
+                    <div aria-hidden className="h-1 overflow-hidden rounded-full bg-muted">
+                      <div
+                        className="h-full rounded-full bg-primary"
+                        style={{ width: `${((i + 1) / CYCLE_STEPS.length) * 100}%` }}
+                      />
+                    </div>
+                    <p className="tabular mt-4 text-sm text-muted-foreground">
+                      Step {i + 1}, {s.when}
+                    </p>
+                    <h3 className="home-card__title mt-1 text-lg font-semibold tracking-tight">{s.title}</h3>
+                    <p className="home-card__desc mt-2 text-sm text-pretty text-muted-foreground">{s.text}</p>
+                  </div>
                 </div>
-                <p className="tabular mt-4 text-sm text-muted-foreground">
-                  Step {i + 1}, {s.when}
-                </p>
-                <h3 className="mt-1 text-lg font-semibold tracking-tight">{s.title}</h3>
-                <p className="mt-2 text-sm text-pretty text-muted-foreground">{s.text}</p>
               </li>
             );
           })}

@@ -1,4 +1,3 @@
-import { Lock } from "lucide-react";
 import { Suspense } from "react";
 
 import { StatusBadge } from "@/components/shared/status-badge";
@@ -11,7 +10,7 @@ import { HeroMotion } from "./hero-motion";
 import { bdt } from "./product-pictures";
 
 /** Six months of four customers: the question in the headline, answered at a glance. */
-function CustomerRegister() {
+export function CustomerRegister() {
   return (
     <div className="overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-muted/50 px-4 py-3 sm:px-6">
@@ -81,56 +80,101 @@ function CustomerRegister() {
 }
 
 /**
- * A phone showing the hosted pay page (same layout as features/pay) for the register's overdue
- * row: what Meghna Clinic sees when it opens the invoice link. A picture, so its contents are hidden.
+ * Futuristic blue & dark-blue invoice ticket pass for the register's overdue row:
+ * what Meghna Clinic sees from its invoice link.
  */
-function PayPhone({ className }: { className?: string }) {
+export function PayPhone({ className }: { className?: string }) {
   return (
     <div
       role="img"
-      aria-label="The pay page Meghna Clinic opens from its invoice link: BDT 4,025.00 due, paid by card through Stripe."
-      className={cn(
-        "rounded-[2.5rem] border bg-muted p-2 shadow-lg ring-1 ring-foreground/5",
-        className,
-      )}
+      aria-label="Invoice ticket for Meghna Clinic: BDT 4,025.00 due 8 Dec 2026, paid by card through Stripe."
+      className={cn("ledgerly-ticket-wrapper", className)}
     >
-      <div aria-hidden className="overflow-hidden rounded-[2rem] border bg-card text-card-foreground">
-        <div className="flex justify-center pt-2.5">
-          <span className="h-1.5 w-16 rounded-full bg-muted" />
-        </div>
-        <div className="flex items-center gap-2.5 border-b px-4 pt-3 pb-3.5">
-          <span className="flex size-8 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground">
-            A
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium">Acme Software</span>
-            <span className="block font-mono text-xs text-muted-foreground">LDG-2026-0040</span>
-          </span>
-          <StatusBadge status="OVERDUE" />
-        </div>
-        <div className="px-4 py-4">
-          <p className="text-xs text-muted-foreground">Amount due</p>
-          <p className="tabular mt-1 text-2xl font-semibold tracking-tight">{bdt("4025.00")}</p>
-          <p className="mt-1 text-xs text-muted-foreground">Meghna Clinic, due 8 Dec 2026</p>
-        </div>
-        <div className="space-y-1.5 border-t px-4 py-3.5 text-xs">
-          <div className="flex justify-between gap-3">
-            <span className="text-muted-foreground">POS Monthly, December</span>
-            <span className="tabular">{bdt("3500.00")}</span>
+      <div className="ledgerly-ticket" aria-hidden>
+        <div className="ledgerly-ticket__main">
+          <div className="ledgerly-ticket__content">
+            <div className="mb-4 flex items-start justify-between gap-2">
+              <div className="ledgerly-ticket__logo flex items-center gap-1.5 text-xs font-extrabold tracking-tight text-white">
+                <svg viewBox="0 0 24 24" className="size-4">
+                  <path
+                    d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>LEDGERLY</span>
+              </div>
+              <span className="rounded-full border border-[#6e80f5]/70 bg-[#2336c9]/30 px-2 py-0.5 text-[9px] font-bold tracking-[0.16em] text-[#b4c0ff] uppercase">
+                Overdue
+              </span>
+            </div>
+
+            <p className="text-[10px] font-medium tracking-[0.14em] text-[#93abc4] uppercase">
+              Amount due
+            </p>
+            <p className="ledgerly-ticket__title tabular mt-0.5 text-[1.6rem] leading-tight font-black tracking-tight">
+              {bdt("4025.00")}
+            </p>
+            <p className="mt-1 mb-4 text-[11px] text-[#93abc4]">
+              Meghna Clinic · POS Monthly
+            </p>
+
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-[11px]">
+              <div className="flex flex-col gap-0.5">
+                <span className="text-[9px] tracking-[0.1em] text-[#93abc4] uppercase">
+                  Invoice
+                </span>
+                <span className="font-mono text-[10px] font-bold text-[#f4f8fc]">
+                  LDG-2026-0040
+                </span>
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <span className="text-[9px] tracking-[0.1em] text-[#93abc4] uppercase">
+                  Due date
+                </span>
+                <span className="font-bold text-[#f4f8fc]">8 Dec 2026</span>
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <span className="text-[9px] tracking-[0.1em] text-[#93abc4] uppercase">
+                  Plan
+                </span>
+                <span className="tabular font-bold text-[#f4f8fc]">
+                  {bdt("3500.00")}
+                </span>
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <span className="text-[9px] tracking-[0.1em] text-[#93abc4] uppercase">
+                  VAT 15%
+                </span>
+                <span className="tabular font-bold text-[#f4f8fc]">
+                  {bdt("525.00")}
+                </span>
+              </div>
+            </div>
           </div>
-          <div className="flex justify-between gap-3">
-            <span className="text-muted-foreground">VAT 15%</span>
-            <span className="tabular">{bdt("525.00")}</span>
+
+          <div className="ledgerly-ticket__perforation">
+            <div className="ledgerly-ticket__perf-line" />
           </div>
         </div>
-        <div className="border-t bg-muted/30 px-4 pt-4 pb-5">
-          <span className="flex h-10 items-center justify-center gap-1.5 rounded-md bg-primary text-sm font-medium text-primary-foreground">
-            <Lock className="size-3.5" />
-            Pay {bdt("4025.00")}
-          </span>
-          <p className="mt-2.5 text-center text-[11px] leading-4 text-muted-foreground">
-            You&apos;ll be redirected to Stripe to complete the payment.
-          </p>
+
+        <div className="ledgerly-ticket__stub">
+          <div className="flex flex-col gap-1">
+            <div className="ledgerly-ticket__barcode" />
+            <span className="font-mono text-[9px] tracking-[0.18em] text-[#93abc4]">
+              LDG-0040-STRIPE
+            </span>
+          </div>
+          <div className="text-right">
+            <span className="block text-[9px] tracking-[0.12em] text-[#93abc4] uppercase">
+              Due
+            </span>
+            <span className="tabular block text-2xl leading-none font-black text-[#6e80f5] drop-shadow-[0_0_12px_rgba(35,54,201,0.65)]">
+              08
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -139,7 +183,7 @@ function PayPhone({ className }: { className?: string }) {
 
 export function Hero() {
   return (
-    <section className="border-b">
+    <section>
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pt-14 pb-16 sm:px-6 sm:pt-20 lg:gap-14 lg:pb-24">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl sm:leading-[1.06] lg:col-span-7 lg:text-[3.5rem]">

@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function AuthCard({
   title,
@@ -10,12 +10,12 @@ export function AuthCard({
   children: React.ReactNode;
 }) {
   return (
-    <Card className="gap-6 py-6 shadow-sm">
+    <div className="auth-card-shell flex flex-col gap-6 py-6 text-card-foreground">
       <CardHeader className="px-6">
         <CardTitle className="text-lg">{title}</CardTitle>
         {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
       <CardContent className="px-6">{children}</CardContent>
-    </Card>
+    </div>
   );
 }

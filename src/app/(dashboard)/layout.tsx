@@ -12,7 +12,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar />
-          <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
+          <main className="mx-auto w-full max-w-7xl flex-1 px-3 pt-2 pb-5 sm:px-5">
             {/* Pages read URL params (useSearchParams), which needs a Suspense boundary. */}
             <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
           </main>

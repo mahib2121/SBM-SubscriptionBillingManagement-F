@@ -1,5 +1,5 @@
 import { BrandMark } from "@/components/layout/brand";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 /** Public pages (pay page, Stripe return pages, invitation accept). No login, no sidebar. */
 export default function PublicLayout({ children }: { children: React.ReactNode }) {

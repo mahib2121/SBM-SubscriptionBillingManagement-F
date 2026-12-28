@@ -21,6 +21,7 @@ export interface PayMerchant {
 }
 
 export interface PayInvoice {
+  payToken?: string | null;
   number: string;
   status: InvoiceStatus;
   currency: string;
@@ -47,6 +48,7 @@ export interface PayInvoice {
    * `canPay === false` on an invoice that still has something owed.
    */
   onlinePaymentEnabled: boolean | null;
+  paymentReference?: string | null;
 }
 
 /** `POST /pay/:token/checkout` (no body). Same idea as POST /invoices/:id/pay-link. */

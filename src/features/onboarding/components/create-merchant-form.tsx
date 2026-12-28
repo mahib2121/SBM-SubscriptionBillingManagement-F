@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Info, Loader2 } from "lucide-react";
+import { Info, Loader2, LogOut } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +17,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { useLogout } from "@/features/auth/hooks";
 import { applyFieldErrors, getApiError, getErrorMessage } from "@/lib/errors";
 
 import { useCreateMerchant } from "../hooks";
@@ -24,6 +25,7 @@ import { CURRENCIES, TIMEZONES, createMerchantSchema, type CreateMerchantInput }
 
 export function CreateMerchantForm() {
   const create = useCreateMerchant();
+  const logout = useLogout();
   const [unavailable, setUnavailable] = useState(false);
   const form = useForm<CreateMerchantInput>({
     resolver: zodResolver(createMerchantSchema),
@@ -142,9 +144,19 @@ export function CreateMerchantForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+        <Button type="submit" className="w-full" disabled={form.formState.isSubmitting || logout.isPending}>
           {form.formState.isSubmitting && <Loader2 className="animate-spin" />}
           Create business
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          className="w-full text-muted-foreground"
+          disabled={form.formState.isSubmitting || logout.isPending}
+          onClick={() => logout.mutate()}
+        >
+          {logout.isPending ? <Loader2 className="animate-spin" /> : <LogOut className="size-4" />}
+          Log out
         </Button>
       </form>
     </Form>

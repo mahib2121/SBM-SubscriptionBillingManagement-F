@@ -190,7 +190,7 @@ export function LedgerlyHomepage({
 
   return (
     <div
-      className={`ldg-home ${bodyFontClass} bg-white text-[17px] leading-[1.5] text-[#11142a] tabular-nums`}
+      className={`ldg-home ${bodyFontClass} bg-white text-[17px] leading-[1.5] text-[#11142a] tabular-nums transition-colors duration-200 dark:bg-[#0c0d0c] dark:text-[#f2f4f2]`}
       style={{ fontFamily: "var(--font-ibm-plex-sans), system-ui, sans-serif" }}
     >
       {/* 1 Hero (navbar lives in layout.tsx — kept unchanged) */}
@@ -227,8 +227,8 @@ export function LedgerlyHomepage({
         </div>
 
         <div className="relative mx-auto max-w-[1240px]">
-          <div className="ldg-home-reg overflow-hidden rounded-[10px] bg-white text-[#11142a] shadow-[0_30px_60px_rgba(8,12,60,0.38)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#11142a] px-6 py-5">
+          <div className="ldg-home-reg overflow-hidden rounded-[10px] bg-white text-[#11142a] shadow-[0_30px_60px_rgba(8,12,60,0.38)] transition-colors dark:bg-[#141724] dark:text-[#f2f4f2] dark:shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#11142a] px-6 py-5 dark:border-[#2e3554]">
               <div
                 className={`${displayFontClass} text-[22px] font-bold`}
                 style={{ fontFamily: "var(--font-familjen-grotesk), sans-serif" }}
@@ -238,7 +238,7 @@ export function LedgerlyHomepage({
               <button
                 type="button"
                 onClick={() => setPaid((prev) => !prev)}
-                className="min-h-[44px] cursor-pointer rounded-[6px] border-0 bg-[#11142a] px-[18px] py-2.5 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
+                className="min-h-[44px] cursor-pointer rounded-[6px] border-0 bg-[#11142a] px-[18px] py-2.5 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 dark:bg-[#ffe14a] dark:text-[#11142a]"
               >
                 {paid ? "Undo payment" : "Record Meghna\u2019s payment"}
               </button>
@@ -247,108 +247,108 @@ export function LedgerlyHomepage({
               <table className="w-full min-w-[900px] border-separate border-spacing-0 text-left text-[16px]">
                 <thead>
                   <tr>
-                    <th scope="col" className="w-[27%] border-b border-[#b9bfe8] px-6 py-3 font-medium text-[#4a4f6e]">
+                    <th scope="col" className="w-[27%] border-b border-[#b9bfe8] px-6 py-3 font-medium text-[#4a4f6e] dark:border-[#2a3150] dark:text-[#a2aad0]">
                       Customer
                     </th>
-                    <th scope="col" className="w-[9%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e]">
+                    <th scope="col" className="w-[9%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e] dark:border-[#2a3150] dark:text-[#a2aad0]">
                       Jul
                     </th>
-                    <th scope="col" className="w-[9%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e]">
+                    <th scope="col" className="w-[9%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e] dark:border-[#2a3150] dark:text-[#a2aad0]">
                       Aug
                     </th>
-                    <th scope="col" className="w-[9%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e]">
+                    <th scope="col" className="w-[9%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e] dark:border-[#2a3150] dark:text-[#a2aad0]">
                       Sep
                     </th>
-                    <th scope="col" className="w-[9%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e]">
+                    <th scope="col" className="w-[9%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e] dark:border-[#2a3150] dark:text-[#a2aad0]">
                       Oct
                     </th>
-                    <th scope="col" className="w-[10%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e]">
+                    <th scope="col" className="w-[10%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e] dark:border-[#2a3150] dark:text-[#a2aad0]">
                       Nov
                     </th>
-                    <th scope="col" className="w-[11%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e]">
+                    <th scope="col" className="w-[11%] border-b border-[#b9bfe8] px-2 py-3 font-medium text-[#4a4f6e] dark:border-[#2a3150] dark:text-[#a2aad0]">
                       Dec
                     </th>
-                    <th scope="col" className="w-[16%] border-b border-[#b9bfe8] px-6 py-3 text-right font-medium text-[#4a4f6e]">
+                    <th scope="col" className="w-[16%] border-b border-[#b9bfe8] px-6 py-3 text-right font-medium text-[#4a4f6e] dark:border-[#2a3150] dark:text-[#a2aad0]">
                       Owes (BDT)
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row" className="border-b border-[#d5d9f3] px-6 py-[15px] font-semibold">
-                      Karim Traders <span className="text-[14px] font-normal text-[#4a4f6e]">Pro Monthly</span>
+                    <th scope="row" className="border-b border-[#d5d9f3] px-6 py-[15px] font-semibold dark:border-[#232942]">
+                      Karim Traders <span className="text-[14px] font-normal text-[#4a4f6e] dark:text-[#a2aad0]">Pro Monthly</span>
                     </th>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] px-6 py-[15px] text-right">0.00</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] px-6 py-[15px] text-right dark:border-[#232942]">0.00</td>
                   </tr>
                   <tr>
-                    <th scope="row" className="border-b border-[#d5d9f3] bg-[#fff6bf] px-6 py-[15px] font-semibold">
-                      Meghna Clinic <span className="text-[14px] font-normal text-[#4a4f6e]">POS Monthly</span>
+                    <th scope="row" className="border-b border-[#d5d9f3] bg-[#fff6bf] px-6 py-[15px] font-semibold dark:border-[#232942] dark:bg-[#2a2410]">
+                      Meghna Clinic <span className="text-[14px] font-normal text-[#4a4f6e] dark:text-[#c8bd8a]">POS Monthly</span>
                     </th>
-                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px]">
+                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:bg-[#2a2410] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:bg-[#2a2410] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:bg-[#2a2410] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:bg-[#2a2410] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:bg-[#2a2410] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-2 py-[15px] dark:border-[#232942] dark:bg-[#2a2410]">
                       {paid ? (
-                        <span className="font-semibold text-[#0b6b45]">Paid</span>
+                        <span className="font-semibold text-[#0b6b45] dark:text-[#4ade9e]">Paid</span>
                       ) : (
-                        <span className="rounded-[4px] bg-[#ffd3cd] px-2.5 py-[3px] font-semibold text-[#a51b1a]">
+                        <span className="rounded-[4px] bg-[#ffd3cd] px-2.5 py-[3px] font-semibold text-[#a51b1a] dark:bg-[#4a1c1a] dark:text-[#ffb4ab]">
                           Overdue
                         </span>
                       )}
                     </td>
-                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-6 py-[15px] text-right font-semibold">
+                    <td className="border-b border-[#d5d9f3] bg-[#fff6bf] px-6 py-[15px] text-right font-semibold dark:border-[#232942] dark:bg-[#2a2410]">
                       {paid ? "0.00" : "4,025.00"}
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row" className="border-b border-[#d5d9f3] px-6 py-[15px] font-semibold">
-                      Sundarban Foods <span className="text-[14px] font-normal text-[#4a4f6e]">Basic Monthly</span>
+                    <th scope="row" className="border-b border-[#d5d9f3] px-6 py-[15px] font-semibold dark:border-[#232942]">
+                      Sundarban Foods <span className="text-[14px] font-normal text-[#4a4f6e] dark:text-[#a2aad0]">Basic Monthly</span>
                     </th>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#6a6f8c]">–</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#6a6f8c]">–</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="border-b border-[#d5d9f3] px-2 py-[15px]">
-                      <span className="rounded-[4px] bg-[#ffecc2] px-2.5 py-[3px] font-semibold text-[#734600]">
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#6a6f8c] dark:border-[#232942] dark:text-[#7e85a8]">–</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#6a6f8c] dark:border-[#232942] dark:text-[#7e85a8]">–</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] text-[#0b6b45] dark:border-[#232942] dark:text-[#4ade9e]">Paid</td>
+                    <td className="border-b border-[#d5d9f3] px-2 py-[15px] dark:border-[#232942]">
+                      <span className="rounded-[4px] bg-[#ffecc2] px-2.5 py-[3px] font-semibold text-[#734600] dark:bg-[#3f2f10] dark:text-[#ffd88a]">
                         Open
                       </span>
                     </td>
-                    <td className="border-b border-[#d5d9f3] px-6 py-[15px] text-right font-semibold">1,380.00</td>
+                    <td className="border-b border-[#d5d9f3] px-6 py-[15px] text-right font-semibold dark:border-[#232942]">1,380.00</td>
                   </tr>
                   <tr>
                     <th scope="row" className="px-6 py-[15px] font-semibold">
-                      Padma Coaching <span className="text-[14px] font-normal text-[#4a4f6e]">Pro Monthly</span>
+                      Padma Coaching <span className="text-[14px] font-normal text-[#4a4f6e] dark:text-[#a2aad0]">Pro Monthly</span>
                     </th>
-                    <td className="px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="px-2 py-[15px] text-[#0b6b45]">Paid</td>
-                    <td className="px-2 py-[15px] text-[#4a4f6e]">Paused</td>
-                    <td className="px-2 py-[15px] text-[#0b6b45]">Paid</td>
+                    <td className="px-2 py-[15px] text-[#0b6b45] dark:text-[#4ade9e]">Paid</td>
+                    <td className="px-2 py-[15px] text-[#0b6b45] dark:text-[#4ade9e]">Paid</td>
+                    <td className="px-2 py-[15px] text-[#0b6b45] dark:text-[#4ade9e]">Paid</td>
+                    <td className="px-2 py-[15px] text-[#0b6b45] dark:text-[#4ade9e]">Paid</td>
+                    <td className="px-2 py-[15px] text-[#4a4f6e] dark:text-[#a2aad0]">Paused</td>
+                    <td className="px-2 py-[15px] text-[#0b6b45] dark:text-[#4ade9e]">Paid</td>
                     <td className="px-6 py-[15px] text-right">0.00</td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr>
-                    <th scope="row" className="border-t-2 border-[#11142a] px-6 py-4 font-semibold">
+                    <th scope="row" className="border-t-2 border-[#11142a] px-6 py-4 font-semibold dark:border-[#2e3554]">
                       Owed to you
                     </th>
-                    <td className="border-t-2 border-[#11142a]" />
-                    <td className="border-t-2 border-[#11142a]" />
-                    <td className="border-t-2 border-[#11142a]" />
-                    <td className="border-t-2 border-[#11142a]" />
-                    <td className="border-t-2 border-[#11142a]" />
-                    <td className="border-t-2 border-[#11142a]" />
-                    <td className="border-t-2 border-[#11142a] px-6 py-4 text-right text-[20px] font-bold">
+                    <td className="border-t-2 border-[#11142a] dark:border-[#2e3554]" />
+                    <td className="border-t-2 border-[#11142a] dark:border-[#2e3554]" />
+                    <td className="border-t-2 border-[#11142a] dark:border-[#2e3554]" />
+                    <td className="border-t-2 border-[#11142a] dark:border-[#2e3554]" />
+                    <td className="border-t-2 border-[#11142a] dark:border-[#2e3554]" />
+                    <td className="border-t-2 border-[#11142a] dark:border-[#2e3554]" />
+                    <td className="border-t-2 border-[#11142a] px-6 py-4 text-right text-[20px] font-bold dark:border-[#2e3554]">
                       {paid ? "1,380.00" : "5,405.00"}
                     </td>
                   </tr>
@@ -392,10 +392,10 @@ export function LedgerlyHomepage({
             <p className="m-0 max-w-[46ch] text-[19px]">
               Ledgerly keeps one row per customer. You read it left to right and you know.
             </p>
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-[8px] border-2 border-[#11142a] px-5 py-4">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-[8px] border-2 border-[#11142a] px-5 py-4 dark:border-[#3e466e] dark:bg-[#141724]">
               <strong className="font-semibold">Meghna Clinic</strong>
               <span>December</span>
-              <span className="rounded-[4px] bg-[#ffdfdb] px-2.5 py-[3px] font-semibold text-[#a51b1a]">
+              <span className="rounded-[4px] bg-[#ffdfdb] px-2.5 py-[3px] font-semibold text-[#a51b1a] dark:bg-[#4a1c1a] dark:text-[#ffb4ab]">
                 Overdue
               </span>
               <strong className="font-semibold">BDT 4,025.00</strong>
@@ -422,19 +422,19 @@ export function LedgerlyHomepage({
               <div>Sundarban – call Sunday</div>
             </div>
 
-            <div className="absolute top-[128px] right-0 w-[50%] rotate-2 border border-[#8f95b8] bg-white text-[14px] shadow-[0_14px_30px_rgba(17,20,42,0.2)]">
-              <div className="bg-[#11142a] px-2.5 py-[7px] text-white">dues_final_v3 (2).xlsx</div>
+            <div className="absolute top-[128px] right-0 w-[50%] rotate-2 border border-[#8f95b8] bg-white text-[14px] shadow-[0_14px_30px_rgba(17,20,42,0.2)] dark:border-[#394166] dark:bg-[#181c2c] dark:text-[#f2f4f2]">
+              <div className="bg-[#11142a] px-2.5 py-[7px] text-white dark:bg-[#2336c9]">dues_final_v3 (2).xlsx</div>
               <div className="grid grid-cols-2">
-                <span className="border-r border-b border-[#ccd0e2] px-2.5 py-[7px]">Meghna</span>
-                <span className="border-b border-[#ccd0e2] px-2.5 py-[7px] text-right">3,500</span>
-                <span className="border-r border-b border-[#ccd0e2] px-2.5 py-[7px]">VAT</span>
-                <span className="border-b border-[#ccd0e2] px-2.5 py-[7px] text-right text-[#a51b1a]">#REF!</span>
-                <span className="border-r border-[#ccd0e2] px-2.5 py-[7px]">Status</span>
+                <span className="border-r border-b border-[#ccd0e2] px-2.5 py-[7px] dark:border-[#2a3150]">Meghna</span>
+                <span className="border-b border-[#ccd0e2] px-2.5 py-[7px] text-right dark:border-[#2a3150]">3,500</span>
+                <span className="border-r border-b border-[#ccd0e2] px-2.5 py-[7px] dark:border-[#2a3150]">VAT</span>
+                <span className="border-b border-[#ccd0e2] px-2.5 py-[7px] text-right text-[#a51b1a] dark:border-[#2a3150] dark:text-[#ff8a80]">#REF!</span>
+                <span className="border-r border-[#ccd0e2] px-2.5 py-[7px] dark:border-[#2a3150]">Status</span>
                 <span className="px-2.5 py-[7px] text-right">paid?</span>
               </div>
             </div>
 
-            <div className="absolute bottom-0 left-[20%] max-w-[76%] rounded-[18px] rounded-bl-[4px] bg-[#11142a] px-5 py-3.5 text-[17px] text-white shadow-[0_14px_30px_rgba(17,20,42,0.25)]">
+            <div className="absolute bottom-0 left-[20%] max-w-[76%] rounded-[18px] rounded-bl-[4px] bg-[#11142a] px-5 py-3.5 text-[17px] text-white shadow-[0_14px_30px_rgba(17,20,42,0.25)] dark:border dark:border-[#394166] dark:bg-[#1f2540]">
               Bhai, I already sent it last week. Please check.
             </div>
           </div>
@@ -485,10 +485,10 @@ export function LedgerlyHomepage({
 
           <div
             aria-live="polite"
-            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] items-center gap-x-8 gap-y-6 rounded-[10px] bg-white p-[clamp(20px,3vw,36px)] text-[#11142a]"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] items-center gap-x-8 gap-y-6 rounded-[10px] bg-white p-[clamp(20px,3vw,36px)] text-[#11142a] transition-colors dark:border dark:border-[#2e3554] dark:bg-[#181c2c] dark:text-[#f2f4f2]"
           >
             <div>
-              <div className="text-[15px] text-[#4a4f6e]">Karim Traders</div>
+              <div className="text-[15px] text-[#4a4f6e] dark:text-[#a2aad0]">Karim Traders</div>
               <div
                 className={`${displayFontClass} text-[30px] leading-[1.15] font-bold`}
                 style={{ fontFamily: "var(--font-familjen-grotesk), sans-serif" }}
@@ -497,7 +497,7 @@ export function LedgerlyHomepage({
               </div>
             </div>
             <div>
-              <div className="text-[15px] text-[#4a4f6e]">Status</div>
+              <div className="text-[15px] text-[#4a4f6e] dark:text-[#a2aad0]">Status</div>
               <div
                 className={`${displayFontClass} text-[30px] leading-[1.15] font-bold`}
                 style={{ fontFamily: "var(--font-familjen-grotesk), sans-serif" }}
@@ -506,7 +506,7 @@ export function LedgerlyHomepage({
               </div>
             </div>
             <div>
-              <div className="text-[15px] text-[#4a4f6e]">Owes</div>
+              <div className="text-[15px] text-[#4a4f6e] dark:text-[#a2aad0]">Owes</div>
               <div
                 className={`${displayFontClass} text-[30px] leading-[1.15] font-bold`}
                 style={{ fontFamily: "var(--font-familjen-grotesk), sans-serif" }}
@@ -515,7 +515,7 @@ export function LedgerlyHomepage({
               </div>
             </div>
             <div>
-              <div className="text-[15px] text-[#4a4f6e]">What happens next</div>
+              <div className="text-[15px] text-[#4a4f6e] dark:text-[#a2aad0]">What happens next</div>
               <div className="text-[18px] font-medium">{curStep.next}</div>
             </div>
           </div>
@@ -523,7 +523,7 @@ export function LedgerlyHomepage({
       </section>
 
       {/* 5 Features */}
-      <section id="features" className="scroll-mt-16 bg-[#ececef] px-[clamp(16px,5vw,96px)] py-16">
+      <section id="features" className="scroll-mt-16 bg-[#ececef] px-[clamp(16px,5vw,96px)] py-16 transition-colors dark:bg-[#12141c]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-11">
           <h2
             className={`${displayFontClass} m-0 text-[clamp(34px,4vw,54px)] leading-[1.04] font-bold tracking-[-0.03em]`}
@@ -533,7 +533,7 @@ export function LedgerlyHomepage({
           </h2>
 
           <div className="flex flex-wrap gap-5">
-            <article className="flex min-w-0 flex-[3_1_440px] flex-wrap items-center gap-7 rounded-[10px] bg-white p-[clamp(20px,2.6vw,32px)]">
+            <article className="flex min-w-0 flex-[3_1_440px] flex-wrap items-center gap-7 rounded-[10px] bg-white p-[clamp(20px,2.6vw,32px)] transition-colors dark:border dark:border-[#2a3150] dark:bg-[#181c2c] dark:text-[#f2f4f2]">
               <div className="flex-[1_1_210px]">
                 <h3
                   className={`${displayFontClass} mb-2 text-[28px] leading-[1.1] font-bold`}
@@ -541,27 +541,27 @@ export function LedgerlyHomepage({
                 >
                   Invoices that number themselves
                 </h3>
-                <p className="m-0">
+                <p className="m-0 dark:text-[#c7cde8]">
                   Every invoice gets the next number, the VAT, a PDF and a link to pay by card.
                 </p>
               </div>
-              <div className="relative flex-[1_1_250px] rounded-[4px] border-[1.5px] border-[#11142a] px-5 py-[18px] text-[16px]">
+              <div className="relative flex-[1_1_250px] rounded-[4px] border-[1.5px] border-[#11142a] px-5 py-[18px] text-[16px] dark:border-[#3e466e] dark:bg-[#121521]">
                 <strong className="font-semibold">LDG-2026-0042</strong>
-                <div className="mb-3.5 text-[#4a4f6e]">Karim Traders</div>
-                <div className="flex justify-between border-t border-[#d5d9f3] py-1.5">
+                <div className="mb-3.5 text-[#4a4f6e] dark:text-[#a2aad0]">Karim Traders</div>
+                <div className="flex justify-between border-t border-[#d5d9f3] py-1.5 dark:border-[#2a3150]">
                   <span>Pro Monthly</span>
                   <span>2,500.00</span>
                 </div>
-                <div className="flex justify-between border-t border-[#d5d9f3] py-1.5">
+                <div className="flex justify-between border-t border-[#d5d9f3] py-1.5 dark:border-[#2a3150]">
                   <span>VAT 15%</span>
                   <span>375.00</span>
                 </div>
-                <div className="flex justify-between border-t-2 border-[#11142a] pt-2 font-semibold">
+                <div className="flex justify-between border-t-2 border-[#11142a] pt-2 font-semibold dark:border-[#3e466e]">
                   <span>Total</span>
                   <span>BDT 2,875.00</span>
                 </div>
                 <div
-                  className={`ldg-home-stamp ${displayFontClass} absolute top-3 right-3.5 -rotate-12 rounded-[5px] border-[3px] border-[#0b6b45] px-3 py-1.5 text-[24px] leading-none font-bold text-[#0b6b45]`}
+                  className={`ldg-home-stamp ${displayFontClass} absolute top-3 right-3.5 -rotate-12 rounded-[5px] border-[3px] border-[#0b6b45] px-3 py-1.5 text-[24px] leading-none font-bold text-[#0b6b45] dark:border-[#4ade9e] dark:text-[#4ade9e]`}
                   style={{ fontFamily: "var(--font-familjen-grotesk), sans-serif" }}
                 >
                   PAID
@@ -581,7 +581,7 @@ export function LedgerlyHomepage({
                   Now, or at the end of the period. Every change stays on record.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] bg-white px-4 py-3.5 text-[#11142a]">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] bg-white px-4 py-3.5 text-[#11142a] dark:bg-[#141724] dark:text-[#f2f4f2]">
                 <span>
                   <strong className="font-semibold">Padma Coaching</strong>
                   <br />
@@ -622,7 +622,7 @@ export function LedgerlyHomepage({
               </div>
             </article>
 
-            <article className="flex min-w-0 flex-[3_1_440px] flex-wrap items-center gap-7 rounded-[10px] bg-white p-[clamp(20px,2.6vw,32px)]">
+            <article className="flex min-w-0 flex-[3_1_440px] flex-wrap items-center gap-7 rounded-[10px] bg-white p-[clamp(20px,2.6vw,32px)] transition-colors dark:border dark:border-[#2a3150] dark:bg-[#181c2c] dark:text-[#f2f4f2]">
               <div className="flex-[1_1_210px]">
                 <h3
                   className={`${displayFontClass} mb-2 text-[28px] leading-[1.1] font-bold`}
@@ -630,20 +630,20 @@ export function LedgerlyHomepage({
                 >
                   Several businesses, one login
                 </h3>
-                <p className="m-0">
+                <p className="m-0 dark:text-[#c7cde8]">
                   Bring owners and admins onto the same team, and switch business without signing out.
                 </p>
               </div>
               <div className="flex flex-[1_1_250px] flex-col gap-2">
-                <div className="flex justify-between rounded-[6px] bg-[#11142a] px-4 py-[13px] text-white">
+                <div className="flex justify-between rounded-[6px] bg-[#11142a] px-4 py-[13px] text-white dark:bg-[#2336c9]">
                   <span>Dhanmondi branch</span>
                   <span>Open now</span>
                 </div>
-                <div className="flex justify-between rounded-[6px] border-[1.5px] border-[#b9bfe8] px-4 py-3">
+                <div className="flex justify-between rounded-[6px] border-[1.5px] border-[#b9bfe8] px-4 py-3 dark:border-[#2e3554] dark:text-[#d3d6ea]">
                   <span>Uttara branch</span>
                   <span>Switch</span>
                 </div>
-                <div className="flex justify-between rounded-[6px] border-[1.5px] border-[#b9bfe8] px-4 py-3">
+                <div className="flex justify-between rounded-[6px] border-[1.5px] border-[#b9bfe8] px-4 py-3 dark:border-[#2e3554] dark:text-[#d3d6ea]">
                   <span>Online shop</span>
                   <span>Switch</span>
                 </div>
@@ -738,8 +738,11 @@ export function LedgerlyHomepage({
                     type="button"
                     onClick={() => setAsk(i)}
                     aria-pressed={active}
-                    className="min-h-[52px] cursor-pointer rounded-[6px] border-2 border-[#11142a] px-[18px] py-3 text-left font-medium text-[#11142a] transition-colors"
-                    style={{ background: active ? "#ffe14a" : "#ffffff" }}
+                    className={`min-h-[52px] cursor-pointer rounded-[6px] border-2 px-[18px] py-3 text-left font-medium transition-colors ${
+                      active
+                        ? "border-[#11142a] bg-[#ffe14a] text-[#11142a]"
+                        : "border-[#11142a] bg-white text-[#11142a] hover:bg-[#f5f6fa] dark:border-[#3e466e] dark:bg-[#181c2c] dark:text-[#f2f4f2] dark:hover:bg-[#22273d]"
+                    }`}
                   >
                     {item.q}
                   </button>
@@ -750,18 +753,18 @@ export function LedgerlyHomepage({
 
           <div
             aria-live="polite"
-            className="flex min-h-[340px] flex-col gap-[18px] rounded-[10px] bg-[#ececef] p-[clamp(20px,2.6vw,32px)]"
+            className="flex min-h-[340px] flex-col gap-[18px] rounded-[10px] bg-[#ececef] p-[clamp(20px,2.6vw,32px)] transition-colors dark:border dark:border-[#2a3150] dark:bg-[#12141c]"
           >
             <div className="max-w-[85%] self-end rounded-[16px] rounded-br-[4px] bg-[#2336c9] px-[18px] py-[13px] text-white">
               {curAsk.q}
             </div>
-            <div className="flex flex-col gap-3.5 rounded-[16px] rounded-bl-[4px] bg-white px-[22px] py-5">
+            <div className="flex flex-col gap-3.5 rounded-[16px] rounded-bl-[4px] bg-white px-[22px] py-5 dark:border dark:border-[#2a3150] dark:bg-[#181c2c] dark:text-[#f2f4f2]">
               <div className="text-[19px]">{curAsk.a}</div>
               <div>
                 {curAsk.rows.map((row) => (
                   <div
                     key={row.l}
-                    className="flex justify-between gap-4 border-t border-[#c9cee9] py-[11px]"
+                    className="flex justify-between gap-4 border-t border-[#c9cee9] py-[11px] dark:border-[#2a3150]"
                   >
                     <span>{row.l}</span>
                     <strong className="text-right font-semibold">{row.v}</strong>
@@ -788,8 +791,8 @@ export function LedgerlyHomepage({
             </p>
           </div>
 
-          <div className="flex h-[460px] w-[min(100%,290px)] flex-col gap-3.5 justify-self-center rounded-t-[40px] border-[10px] border-b-0 border-[#11142a] bg-white px-5 py-9 text-[16px]">
-            <span className="text-[#4a4f6e]">Invoice LDG-2026-0040</span>
+          <div className="flex h-[460px] w-[min(100%,290px)] flex-col gap-3.5 justify-self-center rounded-t-[40px] border-[10px] border-b-0 border-[#11142a] bg-white px-5 py-9 text-[16px] dark:bg-[#141724] dark:text-[#f2f4f2]">
+            <span className="text-[#4a4f6e] dark:text-[#a2aad0]">Invoice LDG-2026-0040</span>
             <strong
               className={`${displayFontClass} text-[34px] leading-none`}
               style={{ fontFamily: "var(--font-familjen-grotesk), sans-serif" }}
@@ -797,7 +800,7 @@ export function LedgerlyHomepage({
               BDT 4,025.00
             </strong>
             <span>For Meghna Clinic, due 8 Dec 2026</span>
-            <div className="flex justify-between border-t border-[#c9cee9] pt-3">
+            <div className="flex justify-between border-t border-[#c9cee9] pt-3 dark:border-[#2a3150]">
               <span>POS Monthly</span>
               <span>3,500.00</span>
             </div>
@@ -808,7 +811,7 @@ export function LedgerlyHomepage({
             <div className="mt-3.5 rounded-[8px] bg-[#2336c9] p-[15px] text-center font-semibold text-white">
               Pay by card
             </div>
-            <span className="text-center text-[#4a4f6e]">Download PDF</span>
+            <span className="text-center text-[#4a4f6e] dark:text-[#a2aad0]">Download PDF</span>
           </div>
 
           <div className="flex h-[400px] w-[min(100%,290px)] flex-col items-center gap-3.5 self-end justify-self-center rounded-t-[40px] border-[10px] border-b-0 border-[#11142a] bg-[#2336c9] px-[18px] pt-14 pb-5 text-center text-[16px] text-white">
@@ -835,7 +838,7 @@ export function LedgerlyHomepage({
       </section>
 
       {/* 9 Industries */}
-      <section className="bg-[#ececef] px-[clamp(16px,5vw,96px)] py-16">
+      <section className="bg-[#ececef] px-[clamp(16px,5vw,96px)] py-16 transition-colors dark:bg-[#12141c]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-9">
           <h2
             className={`${displayFontClass} m-0 max-w-[20ch] text-[clamp(34px,4vw,54px)] leading-[1.04] font-bold tracking-[-0.03em]`}
@@ -852,11 +855,11 @@ export function LedgerlyHomepage({
                   type="button"
                   onClick={() => setTrade(i)}
                   aria-pressed={active}
-                  className="min-h-[48px] cursor-pointer rounded-[6px] border-2 border-[#11142a] px-[22px] font-semibold transition-colors"
-                  style={{
-                    background: active ? "#11142a" : "transparent",
-                    color: active ? "#ffffff" : "#11142a",
-                  }}
+                  className={`min-h-[48px] cursor-pointer rounded-[6px] border-2 px-[22px] font-semibold transition-colors ${
+                    active
+                      ? "border-[#11142a] bg-[#11142a] text-white dark:border-[#ffe14a] dark:bg-[#ffe14a] dark:text-[#11142a]"
+                      : "border-[#11142a] bg-transparent text-[#11142a] hover:bg-[#11142a]/5 dark:border-[#3e466e] dark:text-[#f2f4f2] dark:hover:bg-white/5"
+                  }`}
                 >
                   {t.name}
                 </button>
@@ -865,7 +868,7 @@ export function LedgerlyHomepage({
           </div>
           <div
             aria-live="polite"
-            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-center gap-x-16 gap-y-9 rounded-[10px] bg-white p-[clamp(24px,4vw,52px)]"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-center gap-x-16 gap-y-9 rounded-[10px] bg-white p-[clamp(24px,4vw,52px)] transition-colors dark:border dark:border-[#2a3150] dark:bg-[#181c2c] dark:text-[#f2f4f2]"
           >
             <div>
               <h3
@@ -874,13 +877,13 @@ export function LedgerlyHomepage({
               >
                 {curTrade.head}
               </h3>
-              <p className="m-0 text-[19px]">{curTrade.text}</p>
+              <p className="m-0 text-[19px] dark:text-[#c7cde8]">{curTrade.text}</p>
             </div>
             <div>
               {curTrade.plans.map((p) => (
                 <div
                   key={p.n}
-                  className="flex justify-between gap-4 border-b border-[#c9cee9] py-[15px] text-[18px]"
+                  className="flex justify-between gap-4 border-b border-[#c9cee9] py-[15px] text-[18px] dark:border-[#2a3150]"
                 >
                   <span>{p.n}</span>
                   <strong className="font-semibold whitespace-nowrap">{p.v}</strong>
@@ -904,16 +907,16 @@ export function LedgerlyHomepage({
             <table className="w-full min-w-[760px] border-separate border-spacing-0 text-left text-[17px]">
               <thead>
                 <tr>
-                  <th scope="col" className="w-[28%] border-b-2 border-[#11142a] py-4 pr-4" />
-                  <th scope="col" className="w-[22%] border-b-2 border-[#11142a] p-4 font-semibold">
+                  <th scope="col" className="w-[28%] border-b-2 border-[#11142a] py-4 pr-4 dark:border-[#3e466e]" />
+                  <th scope="col" className="w-[22%] border-b-2 border-[#11142a] p-4 font-semibold dark:border-[#3e466e]">
                     Notebook
                   </th>
-                  <th scope="col" className="w-[22%] border-b-2 border-[#11142a] p-4 font-semibold">
+                  <th scope="col" className="w-[22%] border-b-2 border-[#11142a] p-4 font-semibold dark:border-[#3e466e]">
                     Excel
                   </th>
                   <th
                     scope="col"
-                    className={`${displayFontClass} w-[28%] border-b-2 border-[#11142a] bg-[#2336c9] px-6 py-4 text-[22px] text-white`}
+                    className={`${displayFontClass} w-[28%] border-b-2 border-[#11142a] bg-[#2336c9] px-6 py-4 text-[22px] text-white dark:border-[#3e466e]`}
                     style={{ fontFamily: "var(--font-familjen-grotesk), sans-serif" }}
                   >
                     Ledgerly
@@ -922,41 +925,41 @@ export function LedgerlyHomepage({
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row" className="border-b border-[#c9cee9] py-4 pr-4 font-semibold">
+                  <th scope="row" className="border-b border-[#c9cee9] py-4 pr-4 font-semibold dark:border-[#232942]">
                     Monthly invoices
                   </th>
-                  <td className="border-b border-[#c9cee9] p-4">Written by hand</td>
-                  <td className="border-b border-[#c9cee9] p-4">Copied and edited</td>
+                  <td className="border-b border-[#c9cee9] p-4 dark:border-[#232942]">Written by hand</td>
+                  <td className="border-b border-[#c9cee9] p-4 dark:border-[#232942]">Copied and edited</td>
                   <td className="border-b border-[#5b6af0] bg-[#2336c9] px-6 py-4 font-medium text-white">
                     Created and numbered
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row" className="border-b border-[#c9cee9] py-4 pr-4 font-semibold">
+                  <th scope="row" className="border-b border-[#c9cee9] py-4 pr-4 font-semibold dark:border-[#232942]">
                     VAT
                   </th>
-                  <td className="border-b border-[#c9cee9] p-4">Calculator</td>
-                  <td className="border-b border-[#c9cee9] p-4">Your own formula</td>
+                  <td className="border-b border-[#c9cee9] p-4 dark:border-[#232942]">Calculator</td>
+                  <td className="border-b border-[#c9cee9] p-4 dark:border-[#232942]">Your own formula</td>
                   <td className="border-b border-[#5b6af0] bg-[#2336c9] px-6 py-4 font-medium text-white">
                     Added to every invoice
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row" className="border-b border-[#c9cee9] py-4 pr-4 font-semibold">
+                  <th scope="row" className="border-b border-[#c9cee9] py-4 pr-4 font-semibold dark:border-[#232942]">
                     Card payment
                   </th>
-                  <td className="border-b border-[#c9cee9] p-4">No</td>
-                  <td className="border-b border-[#c9cee9] p-4">No</td>
+                  <td className="border-b border-[#c9cee9] p-4 dark:border-[#232942]">No</td>
+                  <td className="border-b border-[#c9cee9] p-4 dark:border-[#232942]">No</td>
                   <td className="border-b border-[#5b6af0] bg-[#2336c9] px-6 py-4 font-medium text-white">
                     Link on the invoice
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row" className="border-b border-[#c9cee9] py-4 pr-4 font-semibold">
+                  <th scope="row" className="border-b border-[#c9cee9] py-4 pr-4 font-semibold dark:border-[#232942]">
                     Who owes you
                   </th>
-                  <td className="border-b border-[#c9cee9] p-4">Turn the pages</td>
-                  <td className="border-b border-[#c9cee9] p-4">If it is up to date</td>
+                  <td className="border-b border-[#c9cee9] p-4 dark:border-[#232942]">Turn the pages</td>
+                  <td className="border-b border-[#c9cee9] p-4 dark:border-[#232942]">If it is up to date</td>
                   <td className="border-b border-[#5b6af0] bg-[#2336c9] px-6 py-4 font-medium text-white">
                     One column, always current
                   </td>
@@ -1131,14 +1134,14 @@ export function LedgerlyHomepage({
             </h2>
             <p className="m-0 text-[19px]">
               Something else?{" "}
-              <a href="#ai" className="font-semibold text-[#2336c9] underline">
+              <a href="#ai" className="font-semibold text-[#2336c9] underline dark:text-[#8e9aff]">
                 Ask Ledgerly AI
               </a>
             </p>
           </div>
-          <div className="border-t-2 border-[#11142a]">
+          <div className="border-t-2 border-[#11142a] dark:border-[#3e466e]">
             {FAQS.map((item) => (
-              <details key={item.q} open={item.open} className="border-b border-[#b9bfe8]">
+              <details key={item.q} open={item.open} className="border-b border-[#b9bfe8] dark:border-[#2a3150]">
                 <summary className="flex items-center justify-between gap-4 py-[17px] text-[19px] font-semibold">
                   <span>{item.q}</span>
                   <span
@@ -1155,7 +1158,7 @@ export function LedgerlyHomepage({
         </div>
       </section>
 
-      <section className="overflow-hidden bg-[#ffe14a] px-[clamp(16px,5vw,96px)] py-[70px]">
+      <section className="overflow-hidden bg-[#ffe14a] px-[clamp(16px,5vw,96px)] py-[70px] text-[#11142a]">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-12">
           <div className="flex-[1_1_420px]">
             <h2

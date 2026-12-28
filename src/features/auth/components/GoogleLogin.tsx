@@ -58,12 +58,14 @@ export default function GoogleLoginComponent({
   };
 
   return (
-    <GoogleLogin
-      theme="outline"
-      shape="rectangular"
-      text="continue_with"
-      onSuccess={handleGoogleSuccess}
-      onError={handleGoogleError}
-    />
+    <div className="flex justify-center">
+      <GoogleLogin
+        theme="outline"
+        shape="rectangular"
+        text="continue_with"
+        onSuccess={handleGoogleSuccess}
+        onError={handleGoogleError}
+      />
+    </div>
   );
 }

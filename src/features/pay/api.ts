@@ -31,4 +31,11 @@ export const payApi = {
     if (!result) throw new Error("Online payment is unavailable right now. Try again later.");
     return result;
   },
+  /** POST /pay/verify-session { sessionId } — reconciles the Stripe session immediately & returns receipt. */
+  verifySession: async (sessionId: string): Promise<PayInvoice> => {
+    const res = await payHttp.post<unknown>("/pay/verify-session", { sessionId });
+    const invoice = normalizePayInvoice(res.data);
+    if (!invoice) throw new Error("Unexpected response from the server.");
+    return invoice;
+  },
 };

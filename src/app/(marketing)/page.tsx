@@ -1,12 +1,28 @@
 import type { Metadata } from "next";
+import { Familjen_Grotesk, IBM_Plex_Sans, Kalam } from "next/font/google";
 
-import { BillingCycle } from "@/features/marketing/components/billing-cycle";
-import { Features } from "@/features/marketing/components/features";
-import { Hero } from "@/features/marketing/components/hero";
-import { Pricing } from "@/features/marketing/components/pricing";
-import { Questions } from "@/features/marketing/components/questions";
+import { LedgerlyHomepage } from "@/features/marketing/components/ledgerly-homepage";
 
-const description = "Ledgerly runs your subscription billing: plans, invoices, card payments and the revenue behind them.";
+const familjenGrotesk = Familjen_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-familjen-grotesk",
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-sans",
+});
+
+const kalam = Kalam({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-kalam",
+});
+
+const description =
+  "Ledgerly runs your subscription billing: plans, invoices, card payments and the revenue behind them.";
 
 export const metadata: Metadata = {
   title: { absolute: "Ledgerly · Subscription billing for small businesses" },
@@ -16,12 +32,10 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
-      <Hero />
-      <BillingCycle />
-      <Features />
-      <Pricing />
-      <Questions />
-    </>
+    <LedgerlyHomepage
+      displayFontClass={familjenGrotesk.variable}
+      bodyFontClass={ibmPlexSans.variable}
+      handFontClass={kalam.variable}
+    />
   );
 }

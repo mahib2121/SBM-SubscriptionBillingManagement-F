@@ -59,18 +59,20 @@ export function normalizePayInvoice(body: unknown): PayInvoice | null {
   if (!str(inv.number) && !str(inv.total)) return null;
 
   const m: Obj = isObj(inv.merchant) ? inv.merchant : {};
+  const p: Obj = isObj(inv.payment) ? inv.payment : {};
   const total = money(inv.total);
   const amountPaid = money(inv.amountPaid);
 
   return {
-    number: str(inv.number) ?? "",
+    payToken: str(inv.payToken),
+    number: str(inv.number) ?? str(inv.invoiceNumber) ?? "",
     status: status(inv.status),
     currency: str(inv.currency) ?? str(m.defaultCurrency) ?? "BDT",
     periodStart: str(inv.periodStart),
     periodEnd: str(inv.periodEnd),
     issuedAt: str(inv.issuedAt),
     dueDate: str(inv.dueDate),
-    paidAt: str(inv.paidAt),
+    paidAt: str(inv.paidAt) ?? str(p.paidAt),
     voidedAt: str(inv.voidedAt),
     subtotal: money(inv.subtotal, total),
     vatRate: str(inv.vatRate),
@@ -92,6 +94,7 @@ export function normalizePayInvoice(body: unknown): PayInvoice | null {
     },
     canPay: bool(inv.canPay) ?? bool(inv.payable) ?? false,
     onlinePaymentEnabled: bool(inv.onlinePaymentEnabled) ?? bool(inv.gatewayEnabled),
+    paymentReference: str(p.gatewayTxnId) ?? str(p.id),
   };
 }
 

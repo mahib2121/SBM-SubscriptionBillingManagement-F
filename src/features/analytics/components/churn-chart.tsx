@@ -1,6 +1,6 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { Money } from "@/components/shared";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useChurnSeries } from "../hooks";
 import type { ChurnMonth } from "../types";
 import { ChartCard, ChartTooltipBox } from "./chart-card";
-import { AXIS_TICK, GRID_STROKE, SERIES_COLOR, compactTick, monthLabel } from "./chart-utils";
+import { AXIS_TICK, GRID_STROKE, MUTED_BAR_COLOR, SERIES_COLOR, compactTick, monthLabel } from "./chart-utils";
 
 interface Point extends ChurnMonth {
   label: string;
@@ -24,11 +24,19 @@ export function ChurnChart({ currency }: { currency?: string }) {
   const series = q.data;
   const points: Point[] = (series?.months ?? []).map((m) => ({ ...m, label: monthLabel(m.month) }));
   const cur = series?.currency ?? currency;
+  const latest = points[points.length - 1];
 
   return (
     <ChartCard
       title="Churn"
       description="Subscriptions churned each month"
+      headerRight={
+        latest ? (
+          <span className="hidden rounded-full bg-neutral-soft px-2.5 py-0.5 text-xs font-semibold tabular text-foreground sm:inline-flex">
+            {rateText(latest.churnRate)}
+          </span>
+        ) : undefined
+      }
       isLoading={q.isLoading}
       error={q.error}
       onRetry={() => q.refetch()}
@@ -36,9 +44,9 @@ export function ChurnChart({ currency }: { currency?: string }) {
       emptyDescription="Churn appears once subscriptions have been running for a month."
       chart={
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={points} margin={{ top: 8, right: 12, bottom: 0, left: 0 }} barCategoryGap="20%">
-            <CartesianGrid vertical={false} stroke={GRID_STROKE} />
-            <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} axisLine={false} minTickGap={8} />
+          <BarChart data={points} margin={{ top: 10, right: 10, bottom: 0, left: 0 }} barCategoryGap="24%">
+            <CartesianGrid vertical={false} stroke={GRID_STROKE} strokeDasharray="3 4" />
+            <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} axisLine={false} minTickGap={8} dy={6} />
             <YAxis
               tick={AXIS_TICK}
               tickLine={false}
@@ -48,7 +56,7 @@ export function ChurnChart({ currency }: { currency?: string }) {
               tickFormatter={compactTick}
             />
             <Tooltip
-              cursor={{ fill: "var(--muted)" }}
+              cursor={{ fill: "var(--muted)", opacity: 0.45, radius: 6 }}
               content={({ active, payload }) => {
                 const p = payload?.[0]?.payload as Point | undefined;
                 if (!active || !p) return null;
@@ -69,11 +77,19 @@ export function ChurnChart({ currency }: { currency?: string }) {
             <Bar
               dataKey="churned"
               name="Churned"
-              fill={SERIES_COLOR}
-              maxBarSize={24}
-              radius={[4, 4, 0, 0]}
-              isAnimationActive={false}
-            />
+              maxBarSize={22}
+              radius={[6, 6, 6, 6]}
+              isAnimationActive
+              animationDuration={650}
+              animationEasing="ease-out"
+            >
+              {points.map((entry, idx) => (
+                <Cell
+                  key={entry.month}
+                  fill={idx === points.length - 1 ? SERIES_COLOR : MUTED_BAR_COLOR}
+                />
+              ))}
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       }
@@ -89,7 +105,7 @@ export function ChurnChart({ currency }: { currency?: string }) {
           </TableHeader>
           <TableBody>
             {points.map((p) => (
-              <TableRow key={p.month}>
+              <TableRow key={p.month} className="border-dashed">
                 <TableCell>{monthLabel(p.month, true)}</TableCell>
                 <TableCell className="tabular text-right">{p.churned}</TableCell>
                 <TableCell className="tabular text-right">{rateText(p.churnRate)}</TableCell>

@@ -32,13 +32,23 @@ function usePostAuthRedirect() {
     qc.clear();
     const me = await qc.fetchQuery({ queryKey: authKeys.me, queryFn: authApi.me });
     const chosen = selectMembership(me);
-    const target = safeNext(next);
+    const rawTarget = safeNext(next);
+    const target =
+      rawTarget === "/login" ||
+      rawTarget.startsWith("/login?") ||
+      rawTarget === "/register" ||
+      rawTarget.startsWith("/register?")
+        ? "/dashboard"
+        : rawTarget;
     // The invitation accept page works without a membership, so honour `next` for it.
-    if (!chosen && !target.startsWith("/invitations")) {
-      router.replace("/onboarding");
+    const destination = !chosen && !target.startsWith("/invitations") ? "/onboarding" : target;
+    // Hard navigation guarantees the newly-set httpOnly auth cookies hit middleware/proxy
+    // and avoids any stale Next.js router-cache redirect back to /login.
+    if (typeof window !== "undefined") {
+      window.location.assign(destination);
       return;
     }
-    router.replace(target);
+    router.replace(destination);
   };
 }
 

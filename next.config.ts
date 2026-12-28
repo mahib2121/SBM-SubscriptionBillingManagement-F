@@ -1,3 +1,4 @@
+
 import type { NextConfig } from "next";
 
 const API_ORIGIN = process.env.API_ORIGIN;
@@ -6,6 +7,7 @@ const nextConfig: NextConfig = {
   experimental: {
     proxyTimeout: 60_000,
   },
+
   turbopack: {
     rules: {
       "*.css": {
@@ -14,9 +16,22 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin-allow-popups",
+          },
+        ],
+      },
+    ];
+  },
+
   async rewrites() {
-    // Browser calls /api/v1/* on the frontend origin; Next forwards it to Express.
-    // Cookies therefore stay first-party (see plan section 0.3).
     return [
       {
         source: "/api/v1/:path*",
